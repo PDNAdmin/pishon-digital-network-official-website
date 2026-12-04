@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/ai-assistants", priority: 0.9 },
     { path: "/work", priority: 0.7 },
     { path: "/about", priority: 0.6 },
+    { path: "/blog", priority: 0.5 },
   ];
   return [
     ...pages.map((p) => ({ url: `${BASE}${p.path}`, lastModified: now, changeFrequency: "monthly" as const, priority: p.priority })),

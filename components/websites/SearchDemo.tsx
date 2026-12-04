@@ -68,20 +68,21 @@ export default function SearchDemo() {
   }, [run]);
 
   return (
-    <section className="section-pad pt-0 lg:pt-0">
+    <section className="on-ink section-pad bg-ink text-paper">
       <div className="container-pdn">
         <SectionHeader
+          dark
           index="04"
           label="Getting found"
-          title="Show up when people search for what you do."
+          title={<>Show up when people <em>search for what you do.</em></>}
           aside="Nobody can honestly promise you first place on Google. What we do is set your business up properly, so you're in the running every time someone nearby searches."
         />
-        <div ref={box} className="mt-16 grid grid-cols-12 gap-x-6 gap-y-12 lg:mt-24">
+        <div ref={box} className="mt-14 grid grid-cols-12 gap-x-6 gap-y-12 lg:mt-20">
           {/* search mock */}
           <div className="col-span-12 lg:col-span-7">
-            <div className="rounded-[var(--radius-frame)] bg-grey-200/60 p-4 sm:p-8">
-              <div className="rounded-[20px] bg-white p-4 shadow-[0_20px_50px_rgba(15,15,16,0.08)] sm:p-6">
-                <div className="flex items-center gap-3 rounded-full border border-grey-200 px-5 py-3.5">
+            <div>
+              <div className="rounded-[28px] bg-paper p-4 text-ink sm:p-7">
+                <div className="flex items-center gap-3 rounded-full border-2 border-ink px-5 py-3.5">
                   <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-grey-500" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
                   <span className="truncate text-[17px]" aria-label={`Search: ${QUERY}`}>
                     {QUERY.slice(0, n)}
@@ -90,7 +91,7 @@ export default function SearchDemo() {
                 </div>
 
                 {/* map */}
-                <div className={`relative mt-5 h-36 overflow-hidden rounded-2xl bg-[#E9E7E1] transition-all duration-500 sm:h-44 ${shown >= 1 ? "opacity-100" : "translate-y-2 opacity-0"}`} aria-hidden>
+                <div className={`relative mt-5 h-36 overflow-hidden rounded-2xl border-2 border-ink/10 bg-[#E9E7E1] transition-all duration-500 sm:h-44 ${shown >= 1 ? "opacity-100" : "translate-y-2 opacity-0"}`} aria-hidden>
                   <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
                     <path d="M-10 110 C80 90 140 130 230 100 S360 70 420 90" stroke="#fff" strokeWidth="10" fill="none" />
                     <path d="M110 -10 C120 50 100 100 130 170" stroke="#fff" strokeWidth="7" fill="none" />
@@ -104,7 +105,7 @@ export default function SearchDemo() {
                     <span key={i} className="absolute -translate-x-1/2 -translate-y-full" style={{ left: `${x}%`, top: `${y}%` }}>
                       <svg viewBox="0 0 24 32" className={you ? "h-9 w-7" : "h-6 w-5"}>
                         <path d="M12 0C5.4 0 0 5.3 0 11.9 0 20.8 12 32 12 32s12-11.2 12-20.1C24 5.3 18.6 0 12 0Z" fill={you ? "#0F0F10" : "#9a988f"} />
-                        <circle cx="12" cy="12" r="4.5" fill={you ? "#D4AF37" : "#fff"} />
+                        <circle cx="12" cy="12" r="4.5" fill={you ? "#F0C22E" : "#fff"} />
                       </svg>
                     </span>
                   ))}
@@ -115,17 +116,17 @@ export default function SearchDemo() {
                   {RESULTS.map((r, i) => (
                     <li
                       key={r.name}
-                      className={`relative mt-2 rounded-2xl p-4 transition-all duration-500 ${shown >= i + 2 ? "opacity-100" : "translate-y-3 opacity-0"} ${r.you ? "bg-paper ring-2 ring-gold" : ""}`}
+                      className={`relative mt-2 rounded-2xl p-4 transition-all duration-500 ${shown >= i + 2 ? "opacity-100" : "translate-y-3 opacity-0"} ${r.you ? "bg-gold" : "border-2 border-transparent"}`}
                     >
-                      {r.you && <span className="t-label absolute -top-2.5 right-4 rounded-full bg-ink px-2.5 py-1 text-paper">That could be you</span>}
-                      <p className={`text-[17px] font-medium ${r.you ? "" : "text-grey-700"}`}>{r.name}</p>
+                      {r.you && <span className="t-label absolute -top-3 right-4 rounded-full bg-ink px-2.5 py-1 text-gold">That could be you</span>}
+                      <p className={`text-[17px] font-bold ${r.you ? "" : "text-grey-700"}`}>{r.name}</p>
                       <p className="mt-1 flex items-center gap-2 text-sm text-grey-700">
                         {r.rating} <Stars rating={Number(r.rating)} /> <span className="text-grey-500">({r.reviews})</span>
                       </p>
                       <p className={`mt-1 text-sm ${r.you ? "text-grey-700" : "text-grey-500"}`}>{r.line}</p>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {r.actions.map((a) => (
-                          <span key={a} className={`rounded-full px-3.5 py-1.5 text-sm ${r.you && a === "Website" ? "bg-ink text-paper" : "border border-grey-200"}`}>{a}</span>
+                          <span key={a} className={`rounded-full px-3.5 py-1.5 text-sm ${r.you && a === "Website" ? "bg-ink text-paper" : "border-2 border-ink/20"}`}>{a}</span>
                         ))}
                       </div>
                     </li>
@@ -134,21 +135,26 @@ export default function SearchDemo() {
               </div>
             </div>
             <div className="mt-4 flex items-center justify-between gap-4">
-              <p className="text-sm text-grey-500">Example search. Results depend on your area, reviews and competition.</p>
-              <button type="button" onClick={() => setRun((r) => r + 1)} className="t-label shrink-0 rounded-full border border-grey-200 px-4 py-2 transition-colors hover:border-ink">
-                Search again
+              <p className="text-sm text-grey-300">Example search. Results depend on your area, reviews and competition.</p>
+              <button type="button" onClick={() => setRun((r) => r + 1)} className="shrink-0 rounded-full border-2 border-paper px-4 py-2 text-[14px] font-bold transition-colors hover:bg-paper hover:text-ink">
+                ↻ Search again
               </button>
             </div>
           </div>
 
           {/* what we set up */}
           <div className="col-span-12 lg:col-span-4 lg:col-start-9">
-            <p className="t-label text-grey-500">What we set up for you</p>
-            <FadeUp as="ul" stagger={0.08} className="mt-6">
-              {SETUP.map(([t, b]) => (
-                <li key={t} className="border-t border-grey-200 py-6">
-                  <p className="t-h3">{t}</p>
-                  <p className="mt-2 text-grey-700 pretty">{b}</p>
+            <p className="t-label text-grey-300">What we set up for you</p>
+            <FadeUp as="ul" stagger={0.08} className="mt-6 flex flex-col border-t border-paper/20">
+              {SETUP.map(([t, b], i) => (
+                <li key={t} className="flex gap-5 border-b border-paper/20 py-6">
+                  <span className="shrink-0 pt-1 font-mono text-[13px] font-bold text-gold" aria-hidden>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <p className="font-[family-name:var(--font-display)] text-[19px] font-semibold leading-tight tracking-[-0.02em]">{t}</p>
+                    <p className="mt-1.5 text-[15px] text-grey-300 pretty">{b}</p>
+                  </div>
                 </li>
               ))}
             </FadeUp>

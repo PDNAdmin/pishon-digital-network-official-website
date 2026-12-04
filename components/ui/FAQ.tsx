@@ -8,11 +8,11 @@ export default function FAQ({ items, dark = false }: { items: QA[]; dark?: boole
   const [open, setOpen] = useState<number | null>(0);
   const id = useId();
   return (
-    <ul className={`border-t ${dark ? "border-grey-700" : "border-grey-200"}`}>
+    <ul className={`border-t ${dark ? "border-paper/50" : "border-ink"}`}>
       {items.map((it, i) => {
         const isOpen = open === i;
         return (
-          <li key={it.q} className={`border-b ${dark ? "border-grey-700" : "border-grey-200"}`}>
+          <li key={it.q} className={`border-b ${dark ? "border-paper/50" : "border-ink"}`}>
             <h3>
               <button
                 type="button"
@@ -27,8 +27,8 @@ export default function FAQ({ items, dark = false }: { items: QA[]; dark?: boole
                     isOpen
                       ? `rotate-45 ${dark ? "border-paper bg-paper text-ink" : "border-ink bg-ink text-paper"}`
                       : dark
-                        ? "border-grey-700"
-                        : "border-grey-200"
+                        ? "border-paper/50"
+                        : "border-ink"
                   }`}
                   aria-hidden
                 >
@@ -45,7 +45,7 @@ export default function FAQ({ items, dark = false }: { items: QA[]; dark?: boole
               style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
             >
               <div className="overflow-hidden">
-                <p className={`max-w-[62ch] pb-8 t-body-lg pretty ${dark ? "text-paper/75" : "text-grey-700"}`}>{it.a}</p>
+                <p className={`max-w-[62ch] pb-8 t-body-lg pretty ${dark ? "text-paper/90" : "text-grey-700"}`}>{it.a}</p>
               </div>
             </div>
           </li>

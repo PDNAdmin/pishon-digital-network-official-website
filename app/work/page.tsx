@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
+import Dock from "@/components/layout/Dock";
+import FinalCTA from "@/components/home/FinalCTA";
+import PageHero from "@/components/v2/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
-import Button from "@/components/ui/Button";
-import { FadeUp, RevealText } from "@/components/motion/Reveal";
-import WorkGrid from "@/components/work/WorkGrid";
+import { FadeUp } from "@/components/motion/Reveal";
+import { CASES } from "@/lib/work";
+import WorkIndex from "@/components/work/WorkIndex";
 import Stories from "@/components/work/Stories";
 import ExampleBuilds from "@/components/work/ExampleBuilds";
+import ScrollStage from "@/components/motion/ScrollStage";
 
 export const metadata: Metadata = {
   title: "Our work",
@@ -15,85 +19,86 @@ export const metadata: Metadata = {
 };
 
 const MEASURE = [
-  { n: "01", t: "Calls and enquiries", b: "How many people contacted you from your website or messages, compared with before." },
-  { n: "02", t: "Bookings made", b: "Appointments, viewings, reservations and orders that came through what we built." },
-  { n: "03", t: "Reply time", b: "How long customers wait for an answer. With an assistant, it should be seconds." },
+  { n: "01", tone: "bg-gold", t: "Calls and enquiries", b: "How many people contacted you from your website or messages, compared with before." },
+  { n: "02", tone: "bg-peri", t: "Bookings made", b: "Appointments, viewings, reservations and orders that came through what we built." },
+  { n: "03", tone: "bg-green", t: "Reply time", b: "How long customers wait for an answer. With an assistant, it should be seconds." },
 ];
 
 export default function WorkPage() {
   return (
     <>
-      <Nav />
+      <Nav scrollAway dark />
       <main>
-        {/* Hero */}
-        <section className="pt-[104px] lg:pt-[136px]">
-          <div className="container-pdn">
-            <p className="t-label mb-6 text-grey-500 lg:mb-8">Our work</p>
-            <div className="grid grid-cols-12 items-end gap-x-6 gap-y-8">
-              <RevealText as="h1" immediate delay={0.1} className="t-hero balance col-span-12 lg:col-span-8">
-                Judged by one thing: did it bring in more customers?
-              </RevealText>
-              <FadeUp className="col-span-12 lg:col-span-4" delay={0.4}>
-                <p className="t-body-lg pretty text-grey-700">
-                  A good-looking website that nobody calls from is a failure. So we measure every project by what changed for the
-                  business: more calls, more bookings, faster replies.
-                </p>
-              </FadeUp>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          id="work-title"
+          label="Our work"
+          dot="bg-gold"
+          title={<>Judged by one thing: <em>did it bring in more customers?</em></>}
+          sub="A good-looking website that nobody calls from is a failure. So we measure every project by what changed for the business: more calls, more bookings, faster replies."
+          secondary={{ href: "#projects", label: `See all ${CASES.length} projects` }}
+        />
 
         {/* 01 Client projects */}
-        <section className="section-pad">
+        <section id="projects" className="scroll-mt-16 bg-paper py-20 lg:py-28">
           <div className="container-pdn">
-            <div className="dotted-rule mb-6" />
-            <p className="t-label mb-10 text-grey-500">
-              <span className="mr-3">01</span>Client projects
+            <p className="t-label mb-10 flex items-center gap-2.5 text-grey-500 lg:mb-12">
+              <span className="h-2 w-2 rounded-full bg-ink" aria-hidden />
+              01 · Client projects
             </p>
-            <WorkGrid />
+            <WorkIndex syncUrl />
           </div>
         </section>
 
         {/* 02 Client stories */}
-        <section className="on-ink section-pad bg-ink text-paper">
+        <ScrollStage className="on-ink section-pad bg-ink text-paper">
           <div className="container-pdn">
-            <SectionHeader dark index="02" label="In their words" title="Hear it from the owners." aside="Short videos from the people we've built for: what was going wrong, and what changed." />
-            <div className="mt-16 lg:mt-20">
+            <SectionHeader
+              dark
+              index="02"
+              label="In their words"
+              title={<>Hear it <em>from the owners.</em></>}
+              aside="Short videos from the people we've built for: what was going wrong, and what changed."
+            />
+            <div className="mt-14 lg:mt-20">
               <Stories />
             </div>
           </div>
-        </section>
+        </ScrollStage>
 
         {/* 03 Example builds */}
-        <section className="section-pad">
+        <section className="section-pad bg-gold text-ink">
           <div className="container-pdn">
             <SectionHeader
+              onColor
               index="03"
               label="Try before you talk to us"
-              title="See exactly how we build. Live, right here."
+              title={<>See exactly how we build. <span className="rounded-[14px] bg-ink px-3 text-gold [box-decoration-break:clone]">Live, right here.</span></>}
               aside="These are working examples we built to show what yours could do. Click into either one and use it like a customer would."
             />
-            <div className="mt-16 lg:mt-20">
+            <div className="mt-14 lg:mt-20">
               <ExampleBuilds />
             </div>
           </div>
         </section>
 
         {/* 04 How we measure */}
-        <section className="section-pad pt-0 lg:pt-0">
+        <section className="section-pad bg-paper">
           <div className="container-pdn">
             <SectionHeader
               index="04"
               label="How we measure"
-              title="We agree what success looks like before we start."
+              title={<>We agree what success looks like <em>before we start.</em></>}
               aside="Then we check it together. No vanity numbers, no jargon: just whether more customers are reaching you."
             />
             {/* TODO [CONFIRM WITH BOSS]: do we promise a monthly results report? */}
-            <FadeUp as="ol" stagger={0.08} className="mt-16 grid gap-4 md:grid-cols-3 lg:mt-20 lg:gap-5">
+            <FadeUp as="ol" stagger={0.08} className="mt-14 grid gap-4 md:grid-cols-3 lg:mt-20 lg:gap-5">
               {MEASURE.map((m) => (
-                <li key={m.n} className="flex flex-col rounded-[var(--radius-card)] border border-grey-200 bg-white p-8">
-                  <span className="t-label text-grey-500">{m.n}</span>
-                  <p className="t-h2 mt-12">{m.t}</p>
+                <li
+                  key={m.n}
+                  className="flex flex-col rounded-[28px] border-2 border-ink bg-paper p-7 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[6px_6px_0_0_var(--color-ink)] lg:p-8"
+                >
+                  <span className={`flex h-14 w-14 items-center justify-center rounded-full border-2 border-ink font-[family-name:var(--font-display)] text-[20px] font-semibold ${m.tone}`}>{m.n}</span>
+                  <p className="t-h2 mt-12 balance">{m.t}</p>
                   <p className="mt-4 text-grey-700 pretty">{m.b}</p>
                 </li>
               ))}
@@ -101,21 +106,10 @@ export default function WorkPage() {
           </div>
         </section>
 
-        {/* Final CTA */}
-        <section className="on-ink bg-ink text-paper">
-          <div className="container-pdn py-32 lg:py-44">
-            <p className="t-label text-paper/60">Your turn</p>
-            <RevealText as="h2" className="t-display balance mt-8 max-w-[16ch]">
-              Want your business to be our next result?
-            </RevealText>
-            <div className="mt-12 flex flex-wrap items-center gap-6">
-              <Button href="/contact">Book a free call</Button>
-              <p className="text-sm text-paper/60">Free, 20 minutes. We&apos;ll tell you honestly what would bring you more customers.</p>
-            </div>
-          </div>
-        </section>
+        <FinalCTA defaultPick={0} label="Your turn" />
       </main>
       <Footer showCta={false} />
+      <Dock />
     </>
   );
 }

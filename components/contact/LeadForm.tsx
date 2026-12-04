@@ -32,7 +32,7 @@ function Pill({ selected, children, onClick }: { selected: boolean; children: Re
       aria-checked={selected}
       onClick={onClick}
       className={`h-11 w-full truncate rounded-full border px-3 text-[15px] font-medium transition-colors duration-200 ${
-        selected ? "border-ink bg-ink text-paper" : "border-grey-200 bg-white text-ink hover:border-ink"
+        selected ? "border-ink bg-ink text-paper" : "border-ink bg-white text-ink hover:border-ink"
       }`}
     >
       {children}
@@ -101,7 +101,7 @@ export default function LeadForm({ defaultNeed = "both", formId = "lead" }: { de
 
   if (status === "done") {
     return (
-      <div className="rounded-[var(--radius-card)] border border-grey-200 bg-white p-8 text-ink" role="status">
+      <div className="rounded-[var(--radius-card)] border border-ink bg-white p-8 text-ink" role="status">
         <div className="relative mx-auto mb-6 aspect-square w-40">
           <Image src="/images/illustrations/form-success.png" alt="" fill sizes="160px" className="object-contain" />
         </div>
@@ -115,7 +115,7 @@ export default function LeadForm({ defaultNeed = "both", formId = "lead" }: { de
   }
 
   const field = "h-14 w-full rounded-xl border bg-white px-4 text-[16px] text-ink placeholder:text-grey-500 outline-none transition-[border-color,box-shadow] focus:border-ink focus:shadow-[0_0_0_1px_var(--color-ink)]";
-  const err = (k: string) => (errors[k] ? "border-ink" : "border-grey-200");
+  const err = (k: string) => (errors[k] ? "border-ink" : "border-ink");
 
   return (
     <form
@@ -123,7 +123,7 @@ export default function LeadForm({ defaultNeed = "both", formId = "lead" }: { de
       noValidate
       onSubmit={onSubmit}
       onFocus={onStart}
-      className="relative rounded-[var(--radius-card)] border border-grey-200 bg-white p-6 text-ink sm:p-8"
+      className="relative rounded-[var(--radius-card)] border border-ink bg-white p-6 text-ink sm:p-8"
     >
       <p className="t-h3">Get your free plan</p>
       <p className="mt-1 text-sm text-grey-500">Takes about a minute.</p>
@@ -173,7 +173,7 @@ export default function LeadForm({ defaultNeed = "both", formId = "lead" }: { de
           <label htmlFor={`${uid}-notes`} className="mb-2 block text-sm font-medium">
             Anything we should know? <span className="font-normal text-grey-500">(optional)</span>
           </label>
-          <textarea id={`${uid}-notes`} name="notes" maxLength={1000} rows={3} placeholder="e.g. We get lots of enquiries after hours and miss most of them" className={`${field} h-auto resize-none py-3 border-grey-200`} />
+          <textarea id={`${uid}-notes`} name="notes" maxLength={1000} rows={3} placeholder="e.g. We get lots of enquiries after hours and miss most of them" className={`${field} h-auto resize-none py-3 border-ink`} />
         </div>
       </div>
 

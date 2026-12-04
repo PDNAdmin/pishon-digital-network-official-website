@@ -5,15 +5,16 @@ import { IconCalendarCheck } from "@/components/icons";
 import { prefersReducedMotion } from "@/components/motion/gsap";
 
 /* ------------------------------------------------------------------
-   The Vizcom moment (design-plan §8 "The chat demo").
+   The Vizcom moment (design-plan §8 "The chat demo"). v2 look: pill tabs, chat-bubble
+   questions, colour stat tiles, phone on a tilted gold stage.
    Built in real HTML so it's accessible, swappable and honest.
 ------------------------------------------------------------------- */
 
-type Card = { title: string; detail: string };
+export type Card = { title: string; detail: string };
 type Script = { q: string; a: string; card?: Card; handover?: boolean };
-type Business = { key: string; label: string; name: string; scripts: Script[] };
+export type Business = { key: string; label: string; name: string; scripts: Script[] };
 
-const BUSINESSES: Business[] = [
+export const BUSINESSES: Business[] = [
   {
     key: "realestate",
     label: "Real estate",
@@ -60,11 +61,12 @@ const BUSINESSES: Business[] = [
   },
 ];
 
-type Msg = { id: number; from: "them" | "us"; text: string; time: string; card?: Card; handover?: boolean };
+export type Msg = { id: number; from: "them" | "us"; text: string; time: string; card?: Card; handover?: boolean };
 
-const fmt = (m: number) => `11:${String(m).padStart(2, "0")} PM`;
+export const fmt = (m: number) => `11:${String(m).padStart(2, "0")} PM`;
 
-export default function ChatDemo() {
+/** Shared demo engine: state, timers, autoplay on first view. Used by ChatDemo and AgentsLive. */
+export function useChatDemo() {
   const [biz, setBiz] = useState(BUSINESSES[0]);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(false);
@@ -139,28 +141,36 @@ export default function ChatDemo() {
     if (s) s.scrollTo({ top: s.scrollHeight, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }, [msgs, typing]);
 
+  return { biz, msgs, typing, used, stats, minute, scroller, root, ask, switchBiz };
+}
+
+export default function ChatDemo() {
+  const { biz, msgs, typing, used, stats, minute, scroller, root, ask, switchBiz } = useChatDemo();
   return (
-    <div ref={root} className="grid grid-cols-12 gap-x-6 gap-y-12">
+    <div ref={root} className="grid grid-cols-12 gap-x-6 gap-y-14">
       {/* Controls */}
       <div className="col-span-12 flex flex-col lg:col-span-5">
-        <p className="t-label text-paper/60">1. Pick a type of business</p>
-        <div role="tablist" aria-label="Business type" className="mt-4 inline-flex w-fit flex-wrap gap-1 rounded-full border border-grey-700 p-1">
-          {BUSINESSES.map((b) => (
-            <button
-              key={b.key}
-              role="tab"
-              aria-selected={b.key === biz.key}
-              onClick={() => switchBiz(b)}
-              className={`h-10 rounded-full px-4 text-[15px] font-medium transition-colors duration-200 ${
-                b.key === biz.key ? "bg-paper text-ink" : "text-paper/70 hover:text-paper"
-              }`}
-            >
-              {b.label}
-            </button>
-          ))}
+        <p className="t-label text-grey-300">1 · Pick a type of business</p>
+        <div role="tablist" aria-label="Business type" className="mt-4 flex flex-wrap gap-2">
+          {BUSINESSES.map((b) => {
+            const on = b.key === biz.key;
+            return (
+              <button
+                key={b.key}
+                role="tab"
+                aria-selected={on}
+                onClick={() => switchBiz(b)}
+                className={`h-11 rounded-full border-2 px-5 text-[15px] font-semibold transition-[background-color,color,border-color,transform] duration-200 active:scale-95 ${
+                  on ? "border-gold bg-gold text-ink" : "border-paper/25 text-paper hover:border-paper"
+                }`}
+              >
+                {b.label}
+              </button>
+            );
+          })}
         </div>
 
-        <p className="t-label mt-12 text-paper/60">2. Tap what a customer might ask</p>
+        <p className="t-label mt-12 text-grey-300">2 · Tap what a customer might ask</p>
         <ul className="mt-4 flex flex-col gap-3">
           {biz.scripts.map((s, i) => {
             const done = used.includes(i);
@@ -169,10 +179,15 @@ export default function ChatDemo() {
                 <button
                   onClick={() => ask(i)}
                   disabled={typing || done}
-                  className="group flex w-full items-center justify-between gap-4 rounded-2xl border border-grey-700 px-5 py-4 text-left text-[16px] transition-colors duration-200 hover:border-paper disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-grey-700"
+                  className="group flex w-full items-center justify-between gap-4 rounded-[22px] rounded-bl-[6px] border-2 border-paper/20 bg-paper/[0.05] px-5 py-4 text-left text-[16px] font-medium transition-[background-color,color,border-color,transform] duration-200 hover:border-paper hover:bg-paper hover:text-ink active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-paper/20 disabled:hover:bg-paper/[0.05] disabled:hover:text-paper"
                 >
                   <span>“{s.q}”</span>
-                  <span aria-hidden className="text-paper/50 transition-transform duration-300 group-hover:translate-x-1">
+                  <span
+                    aria-hidden
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[14px] font-bold transition-transform duration-300 group-hover:translate-x-1 ${
+                      done ? "bg-paper/15 text-paper" : "bg-gold text-ink"
+                    }`}
+                  >
                     {done ? "✓" : "→"}
                   </span>
                 </button>
@@ -181,26 +196,33 @@ export default function ChatDemo() {
           })}
         </ul>
 
-        <dl className="mt-auto grid grid-cols-3 gap-4 border-t border-grey-700 pt-6 font-mono text-[12px] uppercase tracking-[0.06em] max-lg:mt-12">
-          <div>
-            <dt className="text-paper/50">Replied in</dt>
-            <dd className="mt-1 text-[18px] text-paper" aria-live="polite">{stats.replied}</dd>
-          </div>
-          <div>
-            <dt className="text-paper/50">Booked at</dt>
-            <dd className="mt-1 text-[18px] text-paper" aria-live="polite">{stats.booked}</dd>
-          </div>
-          <div>
-            <dt className="text-paper/50">You were</dt>
-            <dd className="mt-1 text-[18px] text-paper">Asleep</dd>
-          </div>
+        <dl className="mt-auto grid grid-cols-3 divide-x divide-paper/20 border-y border-paper/20 pt-0 max-lg:mt-10 lg:mt-auto">
+          {[
+            { k: "Replied in", v: stats.replied, gold: true, live: true },
+            { k: "Booked at", v: stats.booked, gold: false, live: true },
+            { k: "You were", v: "Asleep", gold: false, live: false },
+          ].map((s) => (
+            <div key={s.k} data-stat={s.k} className="px-4 py-5 first:pl-0">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-grey-300">{s.k}</dt>
+              <dd
+                className={`mt-2 font-[family-name:var(--font-display)] text-[clamp(1.5rem,1rem+1.6vw,2.4rem)] font-semibold leading-none tracking-[-0.04em] ${s.gold ? "text-gold" : "text-paper"}`}
+                aria-live={s.live ? "polite" : undefined}
+              >
+                {s.v}
+              </dd>
+            </div>
+          ))}
         </dl>
       </div>
 
-      {/* Phone */}
+      {/* Phone on a gold stage */}
       <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-        <div className="relative mx-auto flex justify-center rounded-[var(--radius-frame)] bg-grey-900 px-4 py-10 sm:py-14">
-          <div className="relative w-full max-w-[340px] rounded-[48px] bg-black p-[10px] shadow-[0_30px_60px_rgba(0,0,0,0.45)]">
+        <div className="relative mx-auto flex justify-center px-2 py-10 sm:py-14">
+          <span className="absolute inset-0 rounded-[40px] border border-paper/15 bg-paper/[0.03]" aria-hidden />
+          <span className="absolute left-1/2 top-0 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-[13px] font-bold text-ink" aria-hidden>
+            <span className="h-2 w-2 animate-pulse rounded-full bg-gold" /> Live example
+          </span>
+          <div className="relative w-full max-w-[340px] rounded-[48px] border border-paper/25 bg-black p-[10px] shadow-[0_30px_60px_rgba(0,0,0,0.45)]">
             <div className="relative overflow-hidden rounded-[38px] bg-paper text-ink">
               {/* status bar */}
               <div className="flex items-center justify-between px-6 pb-2 pt-3 font-mono text-[11px]">
@@ -209,25 +231,28 @@ export default function ChatDemo() {
                 <span aria-hidden className="flex items-end gap-[2px]"><i className="block h-[5px] w-[3px] rounded-[1px] bg-ink" /><i className="block h-[7px] w-[3px] rounded-[1px] bg-ink" /><i className="block h-[9px] w-[3px] rounded-[1px] bg-ink" /></span>
               </div>
               {/* chat header */}
-              <div className="flex items-center gap-3 border-b border-grey-200 px-4 pb-3">
+              <div className="flex items-center gap-3 border-b-2 border-ink px-4 pb-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink">
                   <LogoMark className="h-5 w-5 text-paper" title="" />
                 </span>
                 <div className="leading-tight">
-                  <p className="text-[14px] font-medium">{biz.name}</p>
-                  <p className="text-[12px] text-grey-500">AI assistant · replies in seconds</p>
+                  <p className="text-[14px] font-bold">{biz.name}</p>
+                  <p className="flex items-center gap-1.5 text-[12px] text-grey-500">
+                    <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />
+                    AI assistant · replies in seconds
+                  </p>
                 </div>
               </div>
               {/* messages */}
               <div
                 ref={scroller}
-                className="h-[420px] space-y-2 overflow-y-auto px-3 py-4 [scrollbar-width:none]"
+                data-lenis-prevent className="h-[420px] space-y-2 overflow-y-auto px-3 py-4 [scrollbar-width:none]"
                 role="log"
                 aria-live="polite"
                 aria-label={`Example conversation with ${biz.name}`}
               >
                 {msgs.length === 0 && !typing && (
-                  <p className="mt-40 text-center text-[13px] text-grey-500">Tap a question on the left to start.</p>
+                  <p className="mt-40 text-center text-[13px] text-grey-500">Tap a question to start.</p>
                 )}
                 {msgs.map((m) => (
                   <div key={m.id} className={`flex ${m.from === "us" ? "justify-end" : "justify-start"} animate-[bubble_.35s_var(--ease-out-expo)]`}>
@@ -240,20 +265,21 @@ export default function ChatDemo() {
                         {m.text}
                       </div>
                       {m.card && (
-                        <div className="mt-2 flex items-center gap-3 rounded-2xl border border-grey-200 bg-white px-3.5 py-3">
+                        <div className="mt-2 flex items-center gap-3 rounded-2xl border-2 border-ink bg-gold px-3.5 py-3">
                           <IconCalendarCheck className="h-5 w-5 text-ink" />
                           <div className="flex-1 leading-tight">
-                            <p className="text-[13px] font-medium">{m.card.title}</p>
-                            <p className="text-[12px] text-grey-500">{m.card.detail}</p>
+                            <p className="text-[13px] font-bold">{m.card.title}</p>
+                            <p className="text-[12px] text-ink/80">{m.card.detail}</p>
                           </div>
-                          {/* the only gold in this section */}
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold text-[13px] font-bold text-ink" aria-label="confirmed">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[12px] font-bold text-gold" aria-label="confirmed">
                             ✓
                           </span>
                         </div>
                       )}
                       {m.handover && (
-                        <p className="mt-1.5 text-right font-mono text-[10px] uppercase tracking-[0.06em] text-grey-500">Passed to the owner</p>
+                        <p className="mt-1.5 flex items-center justify-end gap-1.5 font-mono text-[10px] uppercase tracking-[0.06em] text-grey-500">
+                          <span className="h-1.5 w-1.5 rounded-full bg-peri" aria-hidden /> Passed to the owner
+                        </p>
                       )}
                       <p className={`mt-1 font-mono text-[10px] text-grey-500 ${m.from === "us" ? "text-right" : ""}`}>{m.time}</p>
                     </div>
@@ -263,20 +289,21 @@ export default function ChatDemo() {
                   <div className="flex justify-end" aria-label="Assistant is typing">
                     <div className="flex gap-1 rounded-2xl rounded-br-md bg-ink px-4 py-3.5">
                       {[0, 1, 2].map((d) => (
-                        <span key={d} className="typing-dot h-1.5 w-1.5 rounded-full bg-paper" style={{ animationDelay: `${d * 140}ms` }} />
+                        <span key={d} className="typing-dot h-1.5 w-1.5 rounded-full bg-gold" style={{ animationDelay: `${d * 140}ms` }} />
                       ))}
                     </div>
                   </div>
                 )}
               </div>
               {/* composer */}
-              <div className="flex items-center gap-2 border-t border-grey-200 px-3 py-3" aria-hidden>
+              <div className="flex items-center gap-2 border-t-2 border-ink px-3 py-3" aria-hidden>
                 <div className="h-9 flex-1 rounded-full bg-grey-200/70 px-4 py-2 text-[13px] text-grey-500">Message</div>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-ink">↑</span>
               </div>
             </div>
           </div>
         </div>
-        <p className="mt-4 text-center text-sm text-paper/50">An example conversation. Your assistant would use your real prices, times and rules.</p>
+        <p className="mt-5 text-center text-sm text-grey-300">An example conversation. Your assistant would use your real prices, times and rules.</p>
       </div>
     </div>
   );

@@ -80,6 +80,21 @@ export const CASES: CaseStudy[] = [
     placeholder: true,
   },
   {
+    slug: "dental-clinic-lekki",
+    client: "Dental clinic",
+    industry: "Healthcare",
+    place: "Lekki, Lagos",
+    services: ["website", "assistant"],
+    cover: "/images/photos/hero-clinic.jpg",
+    coverAlt: "Placeholder photo of a clinic (replace with the client project)",
+    headline: "The outcome for this client, in one plain sentence.",
+    problem: TODO_PROBLEM,
+    built: ["What we built, step one", "What we built, step two", "What we built, step three"],
+    results: [TODO_RESULT, TODO_RESULT],
+    timeline: "— weeks",
+    placeholder: true,
+  },
+  {
     slug: "hotel-maitama",
     client: "Hotel",
     industry: "Hospitality",
@@ -112,6 +127,21 @@ export const CASES: CaseStudy[] = [
     placeholder: true,
   },
   {
+    slug: "cafe-ikeja",
+    client: "Café",
+    industry: "Food & drink",
+    place: "Ikeja, Lagos",
+    services: ["assistant"],
+    cover: "/images/photos/hero-restaurant.jpg",
+    coverAlt: "Placeholder photo of a restaurant (replace with the client project)",
+    headline: "The outcome for this client, in one plain sentence.",
+    problem: TODO_PROBLEM,
+    built: ["What we built, step one", "What we built, step two", "What we built, step three"],
+    results: [TODO_RESULT, TODO_RESULT],
+    timeline: "— weeks",
+    placeholder: true,
+  },
+  {
     slug: "salon-lagos",
     client: "Salon",
     industry: "Beauty",
@@ -129,4 +159,14 @@ export const CASES: CaseStudy[] = [
 ];
 
 export const SERVICE_LABEL: Record<Service, string> = { website: "Website", assistant: "AI assistant" };
+/** URL-safe key for an industry, e.g. "Food & drink" → "food-drink" (used in /work?industry=). */
+export const industryKey = (industry: string) => industry.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Industries in the order they first appear in CASES, with their projects. */
+export const groupByIndustry = (list: CaseStudy[]) => {
+  const map = new Map<string, CaseStudy[]>();
+  for (const c of list) map.set(c.industry, [...(map.get(c.industry) ?? []), c]);
+  return [...map.entries()].map(([industry, items]) => ({ industry, key: industryKey(industry), items }));
+};
+
 export const caseBySlug = (slug: string) => CASES.find((c) => c.slug === slug);

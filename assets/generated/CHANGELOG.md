@@ -1,5 +1,13 @@
 ﻿# PDN asset changelog
 
+## Colour photography and white illustrations (2026-12-03)
+
+- Backed up all 70 files from public/images/ in assets/_backup-bw-2026-12-03/ before editing.
+- Used the built-in image generator with the original scene briefs in prompts.json and asset-prompts.md, the backup images as composition references, and natural colour with strong contrast and readable Nigerian skin tones. Mobile heroes and testimonial posters use crops of their corresponding desktop generation.
+- The six plate masters and their ZIP copies have grayscale scenery surrounding a green screen. The exact #00FF00 key reproduces the original transparency. Registered the regenerated colour to the existing screens and applied a selective skin colour grade to the vertical hand plate to retain its dark background.
+- Added white backgrounds to the 15 illustration SVGs, retained the onyx and gold paths, and rendered the corresponding PNGs from the same vectors. Recovered the handover vector from the demo asset archive.
+- See [photography verification](photography-verification-colour.md), the [photography contact sheet](photography-review-colour.png), and the [illustration contact sheet](illustration-review-white.png).
+
 ## Round 2 — 2026-11-16
 
 Replaced at the existing canonical paths:

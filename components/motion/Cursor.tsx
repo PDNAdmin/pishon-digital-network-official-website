@@ -4,7 +4,7 @@ import { gsap, registerGsap } from "./gsap";
 
 /**
  * Off Brand-style cursor (desktop, fine pointer only).
- * - default: 8px dot
+ * - default: periwinkle arrow + "You" tag (v2, from Crency)
  * - over links/buttons: 48px ring
  * - over [data-cursor="View|Play|Drag"]: 88px ink disc with a word
  * Dot inverts on dark sections via mix-blend-mode: difference.
@@ -23,8 +23,10 @@ export default function Cursor() {
     setEnabled(true);
     document.documentElement.classList.add("has-cursor");
     const el = dot.current!;
-    const xTo = gsap.quickTo(el, "x", { duration: 0.35, ease: "power3.out" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.35, ease: "power3.out" });
+    gsap.set(el, { opacity: 0 }); // hidden until the pointer actually moves (no stray cursor at 0,0)
+    let seen = false;
+    const xTo = gsap.quickTo(el, "x", { duration: 0.12, ease: "power3.out" });
+    const yTo = gsap.quickTo(el, "y", { duration: 0.12, ease: "power3.out" });
 
     // gold trail: recent pointer points, eased, smoothed into a curve
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -61,6 +63,7 @@ export default function Cursor() {
     };
 
     const move = (e: PointerEvent) => {
+      if (!seen) { seen = true; gsap.set(el, { x: e.clientX, y: e.clientY }); gsap.to(el, { opacity: 1, duration: 0.2 }); }
       xTo(e.clientX);
       yTo(e.clientY);
       if (head.tx < -50) { head.x = e.clientX; head.y = e.clientY; }
@@ -92,7 +95,7 @@ export default function Cursor() {
     };
   }, []);
 
-  const size = mode === "label" ? 88 : mode === "ring" ? 48 : 8;
+  const size = mode === "label" ? 88 : mode === "ring" ? 48 : 0;
   return (
     <>
     <svg aria-hidden className={`pointer-events-none fixed inset-0 z-[99] h-full w-full ${enabled ? "" : "hidden"}`}>
@@ -103,8 +106,20 @@ export default function Cursor() {
       aria-hidden
       hidden={!enabled}
       className="pointer-events-none fixed left-0 top-0 z-[100]"
-      style={{ mixBlendMode: mode === "label" ? "normal" : "difference" }}
+      style={{ mixBlendMode: mode === "ring" ? "difference" : "normal" }}
     >
+      {/* v2 resting state (Crency): an arrow with a "You" tag, i.e. the visitor is in the story */}
+      <div
+        className={`absolute left-0 top-0 transition-[opacity,scale] duration-200 ${mode === "dot" ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}
+        style={{ transformOrigin: "0 0" }}
+      >
+        <svg width="28" height="28" viewBox="0 0 22 22" className="-translate-x-[3px] -translate-y-[3px]">
+          <path d="M3 2.5 L19 10 L11.4 12 L8.6 19.5 Z" fill="var(--color-peri)" stroke="var(--color-ink)" strokeWidth="1.6" strokeLinejoin="round" />
+        </svg>
+        <span className="absolute left-[20px] top-[23px] rounded-full border-[1.5px] border-ink bg-peri px-3 py-[4px] text-[14px] font-bold leading-none text-ink">
+          You
+        </span>
+      </div>
       <div
         className="flex items-center justify-center rounded-full transition-[width,height,background-color,border-color] duration-300 ease-[var(--ease-out-expo)]"
         style={{

@@ -16,6 +16,7 @@ const cols = [
     links: [
       { href: "/work", label: "Our work" },
       { href: "/about", label: "About" },
+      { href: "/blog", label: "Blog" },
       { href: "/contact", label: "Contact" },
     ],
   },
@@ -26,7 +27,7 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
     <footer className="on-ink relative overflow-hidden bg-ink text-paper">
       {showCta && (
         <div className="container-pdn pt-24 lg:pt-40">
-          <p className="t-label mb-8 text-paper/60">Ready when you are</p>
+          <p className="t-label mb-8 text-paper/80">Ready when you are</p>
           <p className="t-display balance max-w-[14ch]">Let&apos;s make sure you answer.</p>
           <div className="mt-12">
             <Button href="/contact">Book a free call</Button>
@@ -34,7 +35,7 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
         </div>
       )}
 
-      <div className="container-pdn relative pb-10 pt-24 lg:pt-32">
+      <div className="container-pdn relative pb-28 pt-24 lg:pt-32">
         {/* the river line arrives and encircles the mark */}
         <div aria-hidden className="pointer-events-none absolute right-[var(--gutter)] top-6 hidden h-40 w-40 lg:block">
           <svg viewBox="0 0 160 160" className="absolute inset-0 h-full w-full overflow-visible">
@@ -49,16 +50,16 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
           <LogoMark className="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 text-paper" />
         </div>
 
-        <div className="grid grid-cols-12 gap-x-6 gap-y-12 border-t border-grey-700 pt-12">
+        <div className="grid grid-cols-12 gap-x-6 gap-y-12 border-t border-paper/50 pt-12">
           <div className="col-span-12 lg:col-span-5">
             <LogoHorizontal className="h-9 w-auto text-paper" />
-            <p className="mt-6 max-w-sm text-paper/70">
+            <p className="mt-6 max-w-sm text-paper/90">
               Websites and AI assistants for businesses that serve real people.
             </p>
           </div>
           {cols.map((c) => (
             <div key={c.title} className="col-span-6 lg:col-span-2">
-              <p className="t-label mb-5 text-paper/50">{c.title}</p>
+              <p className="t-label mb-5 text-paper/80">{c.title}</p>
               <ul className="space-y-3">
                 {c.links.map((l) => (
                   <li key={l.href}>
@@ -71,7 +72,7 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
             </div>
           ))}
           <div className="col-span-12 lg:col-span-3">
-            <p className="t-label mb-5 text-paper/50">Talk to us</p>
+            <p className="t-label mb-5 text-paper/80">Talk to us</p>
             <ul className="space-y-3">
               <li><a href={`mailto:${site.email}`} className="hover:text-gold transition-colors">{site.email}</a></li>
               <li><a href={site.whatsappHref} className="hover:text-gold transition-colors">WhatsApp {site.whatsappDisplay}</a></li>
@@ -79,13 +80,13 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
             </ul>
             <ul className="mt-6 flex gap-5">
               {site.socials.map((s) => (
-                <li key={s.label}><a href={s.href} className="t-label text-paper/70 hover:text-gold transition-colors">{s.label}</a></li>
+                <li key={s.label}><a href={s.href} className="t-label text-paper/90 hover:text-gold transition-colors">{s.label}</a></li>
               ))}
             </ul>
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col justify-between gap-3 text-sm text-paper/50 sm:flex-row">
+        <div className="mt-20 flex flex-col justify-between gap-3 text-sm text-paper/80 sm:flex-row">
           <p>© {new Date().getFullYear()} Pishon Digital Network.</p>
           <p>Made by people who answer their messages.</p>
         </div>

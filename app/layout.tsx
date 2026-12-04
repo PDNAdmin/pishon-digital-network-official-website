@@ -1,15 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { JetBrains_Mono } from "next/font/google";
+import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Cursor from "@/components/motion/Cursor";
 import MicroFX from "@/components/motion/MicroFX";
+import PageTransition from "@/components/motion/PageTransition";
 
 const satoshi = localFont({
   src: "./fonts/Satoshi-Variable.woff2",
   variable: "--font-satoshi",
   weight: "300 900",
+  display: "swap",
+});
+
+// v2 display face: Inter Tight (Google Fonts, OFL), a calm neo-grotesk for the hero headline
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
@@ -40,17 +48,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f5f1",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${satoshi.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${satoshi.variable} ${interTight.variable} ${jetbrains.variable}`}>
       <body>
         <SmoothScroll />
         <Cursor />
         <MicroFX />
         {children}
+        <PageTransition />
       </body>
     </html>
   );

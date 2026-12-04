@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { LogoHorizontal } from "@/components/Logo";
 import Button from "@/components/ui/Button";
 import { site } from "@/lib/site";
+import { MENU_STATE, MENU_TOGGLE } from "@/components/layout/Dock";
 
 const links = [
   { href: "/websites", label: "Websites" },
@@ -26,34 +27,45 @@ function RollLink({ href, label, onClick }: { href: string; label: string; onCli
   );
 }
 
-export default function Nav({ minimal = false, dark = false }: { minimal?: boolean; dark?: boolean }) {
+/**
+ * scrollAway (v2 homepage): the top bar slides up once you scroll; the floating Dock keeps the
+ * logo on screen from then on.
+ */
+export default function Nav({ minimal = false, dark = false, scrollAway = false }: { minimal?: boolean; dark?: boolean; scrollAway?: boolean }) {
   const [solid, setSolid] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const last = useRef(0);
 
+  // the logo and name stay on screen for the whole scroll; only the background changes
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setSolid(y > 40);
-      setHidden(y > 400 && y > last.current && !open);
-      last.current = y;
-    };
+    const onScroll = () => setSolid(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [open]);
+  }, []);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
+    window.dispatchEvent(new CustomEvent(MENU_STATE, { detail: open }));
   }, [open]);
+
+  // the Dock's "Menu" button opens the same overlay (any screen size); Escape closes it
+  useEffect(() => {
+    const toggle = () => setOpen((o) => !o);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener(MENU_TOGGLE, toggle);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener(MENU_TOGGLE, toggle);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const hidden = scrollAway && solid && !open;
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-[var(--ease-out-expo)] ${
-          hidden ? "-translate-y-full" : "translate-y-0"
-        } ${open ? "border-b border-transparent bg-transparent text-paper" : solid ? "border-b border-grey-200 bg-paper/95 text-ink" : `border-b border-transparent bg-transparent ${dark ? "text-paper" : "text-ink"}`}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,translate] duration-500 ease-[var(--ease-out-expo)] ${hidden ? "-translate-y-full" : ""} ${open ? "border-b border-transparent bg-transparent text-paper" : solid ? "border-b border-ink bg-paper text-ink" : `border-b border-transparent bg-transparent ${dark ? "text-paper" : "text-ink"}`}`}
       >
         <div className="container-pdn flex h-[72px] items-center justify-between lg:h-[84px]">
           <Link href="/" aria-label="PDN home" className="text-current transition-colors duration-300">
@@ -97,7 +109,7 @@ export default function Nav({ minimal = false, dark = false }: { minimal?: boole
       {!minimal && (
         <div
           id="mobile-menu"
-          className={`on-ink fixed inset-0 z-40 flex flex-col bg-ink text-paper transition-[clip-path] duration-700 ease-[var(--ease-out-expo)] lg:hidden ${
+          className={`on-ink fixed inset-0 z-40 flex flex-col bg-ink text-paper transition-[clip-path] duration-700 ease-[var(--ease-out-expo)] ${scrollAway ? "" : "lg:hidden"} ${
             open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
           }`}
         >
@@ -114,7 +126,7 @@ export default function Nav({ minimal = false, dark = false }: { minimal?: boole
               </Link>
             ))}
           </nav>
-          <div className="container-pdn pb-10">
+          <div className={`container-pdn ${scrollAway ? "pb-28" : "pb-10"}`}>
             <Button href="/contact" full>Book a free call</Button>
           </div>
         </div>

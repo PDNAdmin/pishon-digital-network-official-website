@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { IconArrowRight } from "@/components/icons";
 
-type Variant = "primary" | "secondary" | "secondary-light" | "text";
+type Variant = "primary" | "dark" | "secondary" | "secondary-light" | "text";
 
 type Props = {
   href?: string;
@@ -21,10 +21,12 @@ const base =
 const styles: Record<Variant, string> = {
   // gold fill + INK text (contrast 9.6:1), never gold text on light
   primary: "h-[52px] pl-6 pr-[6px] bg-gold text-ink hover:bg-gold-deep",
+  // v2: for gold sections. Ink fill + white label (19:1), gold arrow disc
+  dark: "h-[52px] pl-6 pr-[6px] bg-ink text-paper hover:bg-charcoal",
   secondary:
     "h-[52px] px-6 border border-ink text-ink overflow-hidden isolate before:absolute before:inset-0 before:-z-10 before:bg-ink before:origin-left before:scale-x-0 before:transition-transform before:duration-300 before:ease-[var(--ease-out-expo)] hover:before:scale-x-100 hover:text-paper",
   "secondary-light":
-    "h-[52px] px-6 border border-paper/60 text-paper overflow-hidden isolate before:absolute before:inset-0 before:-z-10 before:bg-paper before:origin-left before:scale-x-0 before:transition-transform before:duration-300 before:ease-[var(--ease-out-expo)] hover:before:scale-x-100 hover:text-ink",
+    "h-[52px] px-6 border border-paper text-paper overflow-hidden isolate before:absolute before:inset-0 before:-z-10 before:bg-paper before:origin-left before:scale-x-0 before:transition-transform before:duration-300 before:ease-[var(--ease-out-expo)] hover:before:scale-x-100 hover:text-ink",
   text: "h-auto px-0 underline decoration-1 underline-offset-[6px] hover:decoration-transparent",
 };
 
@@ -39,8 +41,8 @@ function Inner({ children, variant }: { children: ReactNode; variant: Variant })
           {children}
         </span>
       </span>
-      {variant === "primary" && (
-        <span data-magnetic-inner className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-ink text-paper transition-[scale] duration-300 ease-[var(--ease-out-expo)] group-hover:scale-110">
+      {(variant === "primary" || variant === "dark") && (
+        <span data-magnetic-inner className={`relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full ${variant === "dark" ? "bg-gold text-ink" : "bg-ink text-paper"} transition-[scale] duration-300 ease-[var(--ease-out-expo)] group-hover:scale-110`}>
           <IconArrowRight className="h-[18px] w-[18px] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:translate-x-[150%]" />
           <IconArrowRight className="absolute h-[18px] w-[18px] -translate-x-[150%] transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:translate-x-0" />
         </span>

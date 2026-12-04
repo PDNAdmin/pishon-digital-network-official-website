@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
-import Industries from "@/components/home/Industries";
+import Dock from "@/components/layout/Dock";
 import ChatDemo from "@/components/home/ChatDemo";
+import FaqIndex, { type QA } from "@/components/inner/FaqIndex";
+import ClosingCTA from "@/components/inner/ClosingCTA";
+import LiveClock from "@/components/inner/LiveClock";
 import AssistantHero from "@/components/assistant/AssistantHero";
 import FeatureTabs from "@/components/assistant/FeatureTabs";
 import Channels from "@/components/assistant/Channels";
 import TrainedDemo from "@/components/assistant/TrainedDemo";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Button from "@/components/ui/Button";
-import FAQ, { type QA } from "@/components/ui/FAQ";
 import { FadeUp, RevealText } from "@/components/motion/Reveal";
 import { IconHandover, IconEdit, IconChartUp, IconShield } from "@/components/icons";
 
@@ -88,37 +90,92 @@ const FAQS: QA[] = [
   },
 ];
 
+const STEPS = [
+  ["We learn your business", "A short call, plus your price list, common questions and calendar. That's your hour."],
+  ["We build and test it", "We train it on your information and test it with real questions. You check the answers before anything goes live."],
+  ["It goes live", "On WhatsApp, your website and social pages. We watch the first weeks closely and fine-tune it with you."],
+];
+
 export default function AIAssistantsPage() {
   return (
     <>
-      <Nav />
+      <Nav scrollAway dark />
       <main>
-        <AssistantHero />
-        <Industries />
-        <div className="h-24 lg:h-32" />
+        {/* hero: night. A clock that is always "now", and the showreel */}
+        <section aria-labelledby="assistants-title" className="on-ink relative overflow-hidden bg-ink pb-20 pt-[120px] text-paper lg:pb-28 lg:pt-[150px]">
+          <div className="container-pdn">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="t-label flex items-center gap-2.5 text-grey-300">
+                <span className="h-2 w-2 rounded-full bg-gold" aria-hidden />
+                AI assistants
+              </p>
+              <p className="flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.06em] text-grey-300">
+                <span className="relative flex h-2.5 w-2.5" aria-hidden>
+                  <span className="absolute inset-0 animate-ping rounded-full bg-gold/60" />
+                  <span className="relative h-2.5 w-2.5 rounded-full bg-gold" />
+                </span>
+                Your time <LiveClock className="text-paper" /> · Answering
+              </p>
+            </div>
+            <RevealText as="h1" id="assistants-title" immediate delay={0.1} className="t-hero balance mt-8 max-w-[15ch] lg:mt-10">
+              Your business, answering customers in seconds. <span className="text-gold">Day and night.</span>
+            </RevealText>
+            <FadeUp delay={0.35} className="mt-10 grid grid-cols-12 items-end gap-x-6 gap-y-8">
+              <p className="t-body-lg col-span-12 max-w-[48ch] text-grey-300 pretty md:col-span-7">
+                An AI assistant that replies to your customers on WhatsApp, Instagram and your website, books appointments and follows up, and tells you when something needs you.
+              </p>
+              <div className="col-span-12 flex flex-wrap items-center gap-x-6 gap-y-4 md:col-span-5 md:justify-end">
+                <Button href="/contact?for=assistant">Get your assistant</Button>
+                <a href="#how-it-works" className="group inline-flex items-center gap-2 font-semibold">
+                  See how it works
+                  <span className="inline-block transition-transform duration-300 group-hover:translate-y-1" aria-hidden>↓</span>
+                </a>
+              </div>
+            </FadeUp>
+            <FadeUp delay={0.45} className="mt-14 lg:mt-20">
+              <AssistantHero />
+            </FadeUp>
+          </div>
+        </section>
+
         <FeatureTabs />
         <Channels />
         <TrainedDemo />
 
-        {/* 04 You stay in control */}
-        <section className="section-pad pt-0 lg:pt-0">
+        {/* 04 You stay in control: written like house rules */}
+        <section className="section-pad bg-paper">
           <div className="container-pdn">
             <SectionHeader
               index="04"
               label="You stay in control"
-              title="It works for you. Not the other way round."
+              title={<>It works for you. <em>Not the other way round.</em></>}
               aside="An assistant should take work off your plate, not add worry. You set the rules, and you can see everything it does."
             />
-            <FadeUp stagger={0.08} className="mt-16 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-5">
-              {CONTROL.map(({ Icon, t, b }) => (
-                <div key={t} data-tilt className="flex flex-col rounded-[var(--radius-card)] border border-grey-200 bg-white p-8">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-grey-200">
-                    <Icon className="h-6 w-6" />
-                  </span>
-                  <p className="t-h3 mt-10 balance">{t}</p>
-                  <p className="mt-3 text-grey-700 pretty">{b}</p>
+            <FadeUp className="mt-14 lg:mt-20">
+              <div className="rounded-[32px] border-[3px] border-ink">
+                <div className="flex items-center justify-between gap-4 border-b-[3px] border-ink px-6 py-4 sm:px-8">
+                  <p className="t-label">Your rules</p>
+                  <p className="t-label hidden text-grey-500 sm:block">Set by you · change them any time</p>
                 </div>
-              ))}
+                <ol className="grid md:grid-cols-2">
+                  {CONTROL.map(({ Icon, t, b }, i) => (
+                    <li
+                      key={t}
+                      className={`grid grid-cols-[auto_1fr] gap-5 p-6 sm:p-8 lg:p-10 ${i % 2 === 0 ? "md:border-r-[3px] md:border-ink" : ""} ${i < 2 ? "border-b-[3px] border-ink" : i === 2 ? "border-b-[3px] border-ink md:border-b-0" : ""}`}
+                    >
+                      <span className="font-[family-name:var(--font-display)] text-[clamp(3rem,2rem+3vw,5rem)] font-semibold leading-[0.8] tracking-[-0.06em]">{i + 1}</span>
+                      <div>
+                        <div className="flex items-center gap-3">
+                          <Icon className="h-6 w-6" />
+                          <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-gold">On</span>
+                        </div>
+                        <p className="t-h3 mt-4 balance">{t}</p>
+                        <p className="mt-3 max-w-[44ch] text-grey-700 pretty">{b}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </FadeUp>
           </div>
         </section>
@@ -130,36 +187,41 @@ export default function AIAssistantsPage() {
               dark
               index="05"
               label="Try it yourself"
-              title="Be the customer. Ask it something."
+              title={<>Be the customer. <em>Ask it something.</em></>}
               aside="Pick a type of business and tap a question. This is the kind of reply your customers would get, any time of day."
             />
-            <div className="mt-16 lg:mt-24">
+            <div className="mt-14 lg:mt-20">
               <ChatDemo />
             </div>
           </div>
         </section>
 
-        {/* 06 A Tuesday, two ways */}
-        <section className="section-pad">
+        {/* 06 A Tuesday, two ways: one spine of time, two sides */}
+        <section className="section-pad bg-paper">
           <div className="container-pdn">
-            <SectionHeader index="06" label="Same day, two ways" title="A normal Tuesday, with and without an assistant." />
-            <div className="mt-16 lg:mt-20">
-              <div className="hidden grid-cols-12 gap-x-6 border-b border-ink pb-4 md:grid">
-                <p className="t-label col-span-2 text-grey-500">Time</p>
-                <p className="t-label col-span-5 text-grey-500">Without an assistant</p>
-                <p className="t-label col-span-5 text-ink">With your PDN assistant</p>
+            <SectionHeader index="06" label="Same day, two ways" title={<>A normal Tuesday, <em>with and without an assistant.</em></>} />
+            <div className="mt-14 lg:mt-20">
+              <div className="hidden grid-cols-[1fr_9rem_1fr] gap-8 pb-6 md:grid">
+                <p className="t-label text-right text-grey-500">Without an assistant</p>
+                <span />
+                <p className="t-label">With your PDN assistant</p>
               </div>
-              <FadeUp as="ol" stagger={0.06}>
+              <FadeUp as="ol" stagger={0.1} className="relative">
+                <span aria-hidden className="absolute bottom-0 left-[11px] top-0 w-[3px] bg-ink md:left-1/2 md:-translate-x-1/2" />
                 {TUESDAY.map((r) => (
-                  <li key={r.time} className="grid grid-cols-12 gap-x-6 gap-y-3 border-b border-grey-200 py-8">
-                    <p className="t-h3 col-span-12 md:col-span-2">{r.time}</p>
-                    <div className="col-span-12 md:col-span-5">
-                      <p className="t-label mb-2 text-grey-500 md:hidden">Without</p>
+                  <li key={r.time} className="relative grid gap-3 pb-12 pl-10 last:pb-0 md:grid-cols-[1fr_9rem_1fr] md:items-start md:gap-8 md:pl-0">
+                    <div className="md:order-1 md:text-right">
+                      <p className="t-label mb-1.5 text-grey-500 md:hidden">Without</p>
                       <p className="t-body-lg text-grey-500 pretty">{r.without}</p>
                     </div>
-                    <div className="col-span-12 md:col-span-5">
-                      <p className="t-label mb-2 text-ink md:hidden">With your assistant</p>
-                      <p className="t-body-lg pretty">{r.with}</p>
+                    <p className="absolute left-0 top-0 md:static md:order-2 md:flex md:justify-center">
+                      <span className="block h-[25px] w-[25px] rounded-full border-[3px] border-ink bg-gold md:hidden" aria-hidden />
+                      <span className="hidden rounded-full bg-ink px-4 py-2 font-[family-name:var(--font-display)] text-[20px] font-semibold text-gold md:inline-block">{r.time}</span>
+                    </p>
+                    <p className="order-first font-[family-name:var(--font-display)] text-[22px] font-semibold md:hidden">{r.time}</p>
+                    <div className="md:order-3">
+                      <p className="t-label mb-1.5 md:hidden">With your assistant</p>
+                      <p className="t-h3 font-semibold pretty">{r.with}</p>
                     </div>
                   </li>
                 ))}
@@ -168,82 +230,61 @@ export default function AIAssistantsPage() {
           </div>
         </section>
 
-        {/* 07 Setup + included */}
-        <section className="section-pad pt-0 lg:pt-0">
+        {/* 07 Getting started: three moves, left to right */}
+        <section className="section-pad bg-gold text-ink">
           <div className="container-pdn">
             <SectionHeader
+              onColor
               index="07"
               label="Getting started"
-              title="Live in 1–2 weeks. About an hour of your time."
+              title={<>Live in 1–2 weeks. <span className="rounded-[14px] bg-ink px-3 text-gold [box-decoration-break:clone]">About an hour of your time.</span></>}
               aside="You don't need to understand any of the technology. We set it up, test it with you, and keep improving it."
             />
-            <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-10 lg:mt-20">
-              <FadeUp as="ol" stagger={0.08} className="col-span-12 grid gap-10 md:grid-cols-3 lg:col-span-7 lg:grid-cols-1 lg:gap-0">
-                {[
-                  ["01", "We learn your business", "A short call, plus your price list, common questions and calendar. That's your hour."],
-                  ["02", "We build and test it", "We train it on your information and test it with real questions. You check the answers before anything goes live."],
-                  ["03", "It goes live", "On WhatsApp, your website and social pages. We watch the first weeks closely and fine-tune it with you."],
-                ].map(([n, t, b]) => (
-                  <li key={n} className="border-t border-ink pt-6 lg:grid lg:grid-cols-[4rem_1fr] lg:gap-6 lg:py-8">
-                    <span className="t-label text-grey-500">{n}</span>
-                    <div>
-                      <p className="t-h3 mt-4 lg:mt-0">{t}</p>
-                      <p className="mt-3 max-w-[46ch] text-grey-700 pretty">{b}</p>
-                    </div>
-                  </li>
-                ))}
-              </FadeUp>
-              <FadeUp className="col-span-12 lg:col-span-5">
-                <div className="on-ink rounded-[var(--radius-frame)] bg-ink p-8 text-paper lg:p-10">
-                  <p className="t-label text-paper/60">What&apos;s included</p>
-                  <ul className="mt-8 space-y-5">
-                    {INCLUDED.map((item) => (
-                      <li key={item} className="flex gap-4">
-                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-paper text-ink" aria-hidden>
-                          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M5 12.5l4.5 4.5L19 7.5" />
-                          </svg>
-                        </span>
-                        <span className="pretty">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-10">
+            <FadeUp as="ol" stagger={0.1} className="mt-16 grid gap-10 md:grid-cols-3 md:gap-6 lg:mt-24">
+              {STEPS.map(([title, body], n) => (
+                <li key={title} className="relative border-t-[3px] border-ink pt-6">
+                  <div className="flex items-center justify-between">
+                    <span className="font-[family-name:var(--font-display)] text-[clamp(4rem,3rem+3vw,6.5rem)] font-semibold leading-[0.8] tracking-[-0.06em]">0{n + 1}</span>
+                    {n < 2 && <span className="hidden font-[family-name:var(--font-display)] text-[44px] leading-none md:block" aria-hidden>→</span>}
+                  </div>
+                  <p className="t-h2 mt-8">{title}</p>
+                  <p className="mt-3 max-w-[38ch] text-[17px] text-ink/85 pretty">{body}</p>
+                </li>
+              ))}
+            </FadeUp>
+
+            <FadeUp className="mt-16 lg:mt-24">
+              <div className="on-ink grid gap-10 rounded-[32px] bg-ink p-8 text-paper sm:p-10 lg:grid-cols-[1fr_2fr] lg:p-14">
+                <div className="flex flex-col justify-between gap-8">
+                  <p className="t-h2">What&apos;s included</p>
+                  <div>
                     <Button href="/contact?for=assistant">Get your free plan</Button>
                   </div>
                 </div>
-              </FadeUp>
-            </div>
+                <ul className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
+                  {INCLUDED.map((item) => (
+                    <li key={item} className="flex gap-4 border-t border-paper/20 pt-5">
+                      <span className="mt-0.5 font-bold text-gold" aria-hidden>✓</span>
+                      <span className="pretty">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </FadeUp>
           </div>
         </section>
 
-        {/* 08 FAQ */}
-        <section className="section-pad pt-0 lg:pt-0">
-          <div className="container-pdn grid grid-cols-12 gap-x-6 gap-y-12">
-            <div className="col-span-12">
-              <SectionHeader index="08" label="Fair questions" title="What people ask about AI assistants." />
-            </div>
-            <div className="col-span-12 lg:col-span-8 lg:col-start-5">
-              <FAQ items={FAQS} />
-            </div>
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section className="on-ink bg-ink text-paper">
-          <div className="container-pdn py-32 lg:py-44">
-            <p className="t-label text-paper/60">Ready when you are</p>
-            <RevealText as="h2" className="t-display balance mt-8 max-w-[16ch]">
-              Want an assistant like this for your business?
-            </RevealText>
-            <div className="mt-12 flex flex-wrap items-center gap-6">
-              <Button href="/contact?for=assistant">Book a free call</Button>
-              <p className="text-sm text-paper/60">Free, 20 minutes. We&apos;ll show you exactly what yours would do.</p>
-            </div>
-          </div>
-        </section>
+        <FaqIndex tone="paper" items={FAQS} label="08 · Fair questions" title={<>What people ask <span className="bg-gold px-2 [box-decoration-break:clone]">about AI assistants.</span></>} />
+        <ClosingCTA
+          tone="ink"
+          label="Ready when you are"
+          title={<>Want an assistant like this <em>for your business?</em></>}
+          href="/contact?for=assistant"
+          cta="Book a free call"
+        />
       </main>
       <Footer showCta={false} />
+      <Dock />
     </>
   );
 }

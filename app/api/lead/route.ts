@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { BUDGETS, CURRENCIES, INTERESTS, SOURCES, STARTS, budgetLabel } from "@/lib/inquiry";
+import { deliverLead } from "@/lib/leads";
 
 /**
  * Lead capture endpoint: the only place the public can send data to this site.
@@ -13,9 +15,9 @@ import { NextResponse } from "next/server";
  *    NOTE: in-memory, so per server instance. On serverless hosting (e.g. Vercel) also turn on
  *    the platform's firewall/rate limiting, or move this counter to a shared store.
  *
- * TODO: send each lead somewhere real (email via Resend, a CRM, Google Sheets or a WhatsApp alert).
- * When you do: keep secrets in environment variables (never in code) and send email as plain text,
- * or HTML-escape every value.
+ * Delivery: lib/leads.ts forwards each lead to the Google Apps Script lead inbox (Google Sheet +
+ * email alert). Secrets live in environment variables, emails are plain text.
+ * If delivery fails the visitor is told, and sees the WhatsApp fallback; the lead is still in the logs.
  */
 
 const MAX_BODY = 8 * 1024;
@@ -23,6 +25,7 @@ const LIMITS = { name: 80, business: 120, contact: 120, notes: 1000, need: 20, c
 const NEEDS = ["website", "assistant", "both", "unsure"];
 const CHANNELS = ["whatsapp", "phone", "email"];
 const MIN_FILL_MS = 2500;
+const INTEREST_LABEL: Record<string, string> = { website: "A website", assistant: "An AI assistant", both: "Website + AI assistant", updates: "Just updates for now" };
 
 const hits = new Map<string, { n: number; reset: number }>();
 const WINDOW_MS = 10 * 60 * 1000;
@@ -84,6 +87,56 @@ export async function POST(req: Request) {
   // 5. keep known fields only, cleaned
   // names never need links; email apps auto-link raw URLs, so drop them (phishing guard)
   const noLinks = (s: string) => s.replace(/\b(?:https?:\/\/|www\.)\S+/gi, "").replace(/\s+/g, " ").trim();
+  const utm = Object.fromEntries(
+    Object.entries(body.utm && typeof body.utm === "object" ? (body.utm as Record<string, unknown>) : {})
+      .filter(([k]) => /^utm_[a-z]{1,20}$/.test(k))
+      .slice(0, 6)
+      .map(([k, v]) => [k, clean(v, 80)]),
+  );
+
+  // 5a. the project form on /contact
+  if (body.kind === "inquiry") {
+    const pick = (list: readonly { v: string }[], v: unknown) => (list.some((o) => o.v === v) ? String(v) : "");
+    const currency = (pick(CURRENCIES, body.currency) || "NGN") as keyof typeof BUDGETS;
+    const inquiry = {
+      kind: "inquiry",
+      name: noLinks(clean(body.name, 80)),
+      email: clean(body.email, 120),
+      phone: clean(body.phone, 30),
+      business: noLinks(clean(body.business, 120)),
+      currency,
+      budget: pick(BUDGETS[currency], body.budget),
+      start: pick(STARTS, body.start),
+      source: pick(SOURCES, body.source),
+      sourceOther: noLinks(clean(body.sourceOther, 80)),
+      // keep line breaks so the details stay readable; drop other control characters and angle brackets
+      details: String(body.details ?? "")
+        .replace(/[\u0000-\u0009\u000b-\u001f\u007f<>]/g, " ")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim()
+        .slice(0, 1500),
+      interest: (INTERESTS as readonly string[]).includes(String(body.interest)) ? String(body.interest) : "both",
+      page: clean(body.page, LIMITS.page),
+      utm,
+    };
+    if (!inquiry.name || !inquiry.email || !inquiry.budget || !inquiry.start || !inquiry.source || inquiry.details.length < 10)
+      return reject(422, "Missing fields");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(inquiry.email)) return reject(422, "Invalid email");
+    if (inquiry.phone && inquiry.phone.replace(/\D/g, "").length < 7) return reject(422, "Invalid number");
+
+    const label = (list: readonly { v: string; label: string }[], v: string) => list.find((o) => o.v === v)?.label ?? v;
+    const sent = await deliverLead({
+      ...inquiry,
+      budgetLabel: budgetLabel(currency, inquiry.budget),
+      start: label(STARTS, inquiry.start),
+      sourceLabel: inquiry.source === "other" && inquiry.sourceOther ? `Other: ${inquiry.sourceOther}` : label(SOURCES, inquiry.source),
+      interest: INTEREST_LABEL[inquiry.interest] ?? inquiry.interest,
+    });
+    if (!sent.ok) return reject(502, "We couldn't send that just now.");
+    return NextResponse.json({ ok: true });
+  }
+
+  // 5b. the short form on /free-plan
   const lead = {
     name: noLinks(clean(body.name, LIMITS.name)),
     business: noLinks(clean(body.business, LIMITS.business)),
@@ -93,18 +146,14 @@ export async function POST(req: Request) {
     channel: CHANNELS.includes(String(body.channel)) ? String(body.channel) : "unknown",
     variant: clean(body.variant, LIMITS.variant),
     page: clean(body.page, LIMITS.page),
-    utm: Object.fromEntries(
-      Object.entries(body.utm && typeof body.utm === "object" ? (body.utm as Record<string, unknown>) : {})
-        .filter(([k]) => /^utm_[a-z]{1,20}$/.test(k))
-        .slice(0, 6)
-        .map(([k, v]) => [k, clean(v, 80)]),
-    ),
+    utm,
   };
   if (!lead.name || !lead.business || !lead.contact) return reject(422, "Missing fields");
   if (lead.channel === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.contact)) return reject(422, "Invalid email");
   if (lead.channel !== "email" && lead.contact.replace(/\D/g, "").length < 7) return reject(422, "Invalid number");
 
-  console.log("[lead]", JSON.stringify({ ...lead, receivedAt: new Date().toISOString() }));
+  const sent = await deliverLead({ kind: "free-plan", ...lead });
+  if (!sent.ok) return reject(502, "We couldn't send that just now.");
   return NextResponse.json({ ok: true });
 }
 

@@ -1,4 +1,6 @@
 # PDN: Design Plan
+
+> **Superseded for this project (2026-12-04):** use [design-plan-v2.md](design-plan-v2.md). This file is kept for reference only.
 *The single source of truth for how the site looks, moves and feels. Copy lives in `/copy`, asset prompts in `/assets/asset-prompts.md`.*
 
 **In one sentence:** a clean, confident, UK-agency-style site with a black-and-white interface (photos in natural colour), with Vizcom's way of *showing* the product, Off Brand's custom little moments, MadeByShape's card craft, and one golden river line running through it all.

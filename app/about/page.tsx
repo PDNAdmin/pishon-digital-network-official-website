@@ -8,6 +8,7 @@ import RiverLine from "@/components/motion/RiverLine";
 import { FadeUp, RevealText } from "@/components/motion/Reveal";
 import { LogoMark } from "@/components/Logo";
 import PlainToggle from "@/components/about/PlainToggle";
+import ScrollStage from "@/components/motion/ScrollStage";
 
 export const metadata: Metadata = {
   title: "About",
@@ -84,24 +85,24 @@ export default function AboutPage() {
 
         {/* 02 The name */}
         {/* TODO [CONFIRM WITH BOSS]: is this what the name means to the founders? */}
-        <section className="on-ink overflow-hidden bg-ink text-paper">
+        <ScrollStage className="on-ink overflow-hidden bg-ink text-paper">
           <div className="container-pdn pt-28 lg:pt-40">
             <div className="grid grid-cols-12 gap-x-6 gap-y-10">
               <div className="col-span-12 lg:col-span-3">
                 <div className="dotted-rule mb-6 opacity-40" />
-                <p className="t-label text-paper/60">
+                <p className="t-label text-paper/80">
                   <span className="mr-3">02</span>The name
                 </p>
               </div>
               <div className="col-span-12 lg:col-span-8 lg:col-start-5">
                 <div className="flex items-center gap-5">
                   <LogoMark className="h-14 w-14 text-gold" />
-                  <span className="t-label text-paper/60">Pishon · Genesis 2:11–12</span>
+                  <span className="t-label text-paper/80">Pishon · Genesis 2:11–12</span>
                 </div>
                 <RevealText as="h2" className="t-h1 balance mt-10">
                   Pishon is the river in Genesis that winds around a land of gold.
                 </RevealText>
-                <FadeUp className="t-body-lg mt-10 max-w-[44ch] text-paper/70 pretty">
+                <FadeUp className="t-body-lg mt-10 max-w-[44ch] text-paper/90 pretty">
                   <p>
                     That&apos;s the job we want to do for your business: keep customers flowing to you, steadily, without you
                     having to chase every one. It&apos;s why a single gold line runs through this website.
@@ -111,7 +112,7 @@ export default function AboutPage() {
             </div>
           </div>
           <RiverLine variant="b" dark height={240} className="mt-16 mb-10 lg:mt-24" />
-        </section>
+        </ScrollStage>
 
         {/* 03 How we talk */}
         <section className="section-pad">
@@ -137,12 +138,12 @@ export default function AboutPage() {
                 <li
                   data-tilt
                   key={p.t}
-                  className={`group flex flex-col justify-between gap-12 rounded-[var(--radius-card)] p-8 transition-colors duration-300 ${i === 0 ? "on-ink bg-ink text-paper lg:row-span-2" : "border border-grey-200 bg-white hover:border-ink"}`}
+                  className={`group flex flex-col justify-between gap-12 rounded-[var(--radius-card)] p-8 transition-colors duration-300 ${i === 0 ? "on-ink bg-ink text-paper lg:row-span-2" : "border border-ink bg-white hover:border-ink"}`}
                 >
-                  <span className={`t-label ${i === 0 ? "text-paper/60" : "text-grey-500"}`}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className={`t-label ${i === 0 ? "text-paper/80" : "text-grey-500"}`}>{String(i + 1).padStart(2, "0")}</span>
                   <div>
                     <p className={`balance ${i === 0 ? "t-h1" : "t-h3"}`}>{p.t}</p>
-                    <p className={`mt-4 pretty ${i === 0 ? "t-body-lg text-paper/70" : "text-grey-700"}`}>{p.b}</p>
+                    <p className={`mt-4 pretty ${i === 0 ? "t-body-lg text-paper/90" : "text-grey-700"}`}>{p.b}</p>
                   </div>
                 </li>
               ))}
@@ -163,7 +164,7 @@ export default function AboutPage() {
               {TEAM.map((m, i) => (
                 <figure key={i}>
                   <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[var(--radius-card)] bg-grey-200">
-                    <LogoMark className="h-16 w-16 text-grey-500/40" />
+                    <LogoMark className="h-16 w-16 text-grey-500" />
                     <span className="t-label absolute right-4 top-4 rounded-full border border-grey-500 px-2 py-1 text-[10px] text-grey-500">Placeholder</span>
                     <span className="absolute bottom-4 left-4 text-sm text-grey-500">Real photo goes here</span>
                   </div>
@@ -192,18 +193,18 @@ export default function AboutPage() {
         </section>
 
         {/* Final CTA */}
-        <section className="on-ink bg-ink text-paper">
+        <ScrollStage className="on-ink bg-ink text-paper">
           <div className="container-pdn py-32 lg:py-44">
-            <p className="t-label text-paper/60">Say hello</p>
+            <p className="t-label text-paper/80">Say hello</p>
             <RevealText as="h2" className="t-display balance mt-8 max-w-[16ch]">
               Let&apos;s talk about your business.
             </RevealText>
             <div className="mt-12 flex flex-wrap items-center gap-6">
               <Button href="/contact">Book a free call</Button>
-              <p className="text-sm text-paper/60">Free, 20 minutes, with the people who&apos;d build it.</p>
+              <p className="text-sm text-paper/80">Free, 20 minutes, with the people who&apos;d build it.</p>
             </div>
           </div>
-        </section>
+        </ScrollStage>
       </main>
       <Footer showCta={false} />
     </>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Button from "@/components/ui/Button";
 import { FadeUp } from "@/components/motion/Reveal";
+import ScrollStage from "@/components/motion/ScrollStage";
 import { videos, results, quotes, type VideoProof } from "@/lib/proof";
 
 export function PlaceholderTag() {
@@ -28,7 +29,7 @@ export function VideoCard({ v, big, tall, onPlay }: { v: VideoProof; big?: boole
         sizes={big ? "(min-width:1024px) 45vw, 100vw" : "(min-width:1024px) 50vw, 100vw"}
         className="object-cover transition-transform duration-[900ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
       />
-      <span className="absolute inset-0 bg-linear-to-t from-ink/70 via-transparent to-transparent" aria-hidden />
+      <span className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 to-transparent" aria-hidden />
       <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold text-ink transition-transform duration-300 group-hover:scale-110">
         <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6" fill="currentColor" aria-hidden>
           <path d="M7 4.5v15l13-7.5z" />
@@ -37,7 +38,7 @@ export function VideoCard({ v, big, tall, onPlay }: { v: VideoProof; big?: boole
       <span className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3 text-paper">
         <span>
           <span className="block font-medium">{v.business}</span>
-          <span className="t-label text-paper/70">{v.place}</span>
+          <span className="t-label text-paper">{v.place}</span>
         </span>
         {v.placeholder && <PlaceholderTag />}
       </span>
@@ -50,9 +51,9 @@ export default function Proof() {
 
 
   return (
-    <section className="section-pad pt-0 lg:pt-0">
+    <ScrollStage className="on-ink section-pad bg-ink text-paper">
       <div className="container-pdn">
-        <SectionHeader index="05" label="Real businesses, real results" title="Don't take our word for it." aside="Hear it from the people we've built for, in their own words." />
+        <SectionHeader dark index="05" layout="stacked" label="Real businesses, real results" title="Don't take our word for it." aside="Hear it from the people we've built for, in their own words." />
 
         {/* Bento: big video | result + quote | wide video */}
         <FadeUp stagger={0.08} className="mt-16 grid gap-4 lg:mt-20 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-5">
@@ -60,7 +61,7 @@ export default function Proof() {
             <VideoCard v={videos[0]} big onPlay={() => setOpen(videos[0])} />
           </div>
 
-          <div className="flex flex-col justify-between rounded-[var(--radius-card)] border border-grey-200 bg-white p-8 lg:col-span-3">
+          <div className="flex flex-col justify-between rounded-[var(--radius-card)] bg-paper p-8 text-ink lg:col-span-3">
             <div className="flex items-start justify-between">
               <p className="t-label text-grey-500">Result</p>
               {results[0].placeholder && <PlaceholderTag />}
@@ -72,13 +73,13 @@ export default function Proof() {
             </div>
           </div>
 
-          <figure className="flex flex-col justify-between rounded-[var(--radius-card)] bg-ink p-8 text-paper lg:col-span-4">
+          <figure className="flex flex-col justify-between rounded-[var(--radius-card)] border border-paper/50 p-8 text-paper lg:col-span-4">
             <div className="flex items-start justify-between">
-              <p className="t-label text-paper/60">In their words</p>
+              <p className="t-label text-paper/80">In their words</p>
               {quotes[0].placeholder && <PlaceholderTag />}
             </div>
             <blockquote className="t-h3 balance mt-10">“{quotes[0].quote}”</blockquote>
-            <figcaption className="mt-8 text-sm text-paper/70">
+            <figcaption className="mt-8 text-sm text-paper/90">
               <span className="block font-medium text-paper">{quotes[0].name}</span>
               {quotes[0].business}
             </figcaption>
@@ -90,12 +91,12 @@ export default function Proof() {
         </FadeUp>
 
         <div className="mt-12">
-          <Button href="/work" variant="secondary">See all our work</Button>
+          <Button href="/work" variant="secondary-light">See all our work</Button>
         </div>
       </div>
 
       <VideoModal open={open} onClose={() => setOpen(null)} />
-    </section>
+    </ScrollStage>
   );
 }
 

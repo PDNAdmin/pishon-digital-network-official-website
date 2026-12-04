@@ -58,7 +58,7 @@ export default function PlainToggle() {
 
       <ol className="mt-10">
         {ROWS.map((r, i) => (
-          <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-grey-200 py-7 lg:grid-cols-[4rem_1fr]">
+          <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-ink py-7 lg:grid-cols-[4rem_1fr]">
             <span className="t-label pt-2 text-grey-500">{String(i + 1).padStart(2, "0")}</span>
             <span className="relative grid [&>*]:col-start-1 [&>*]:row-start-1">
               <span

@@ -3,15 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
-import Industries from "@/components/home/Industries";
-import WebsiteHero from "@/components/websites/WebsiteHero";
+import Dock from "@/components/layout/Dock";
+import FaqIndex, { type QA } from "@/components/inner/FaqIndex";
+import ClosingCTA from "@/components/inner/ClosingCTA";
+import SiteMock, { BrowserFrame, PhoneFrame } from "@/components/websites/SiteMock";
 import FiveSeconds from "@/components/websites/FiveSeconds";
 import DecideTabs from "@/components/websites/DecideTabs";
 import EditDemo from "@/components/websites/EditDemo";
 import SearchDemo from "@/components/websites/SearchDemo";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Button from "@/components/ui/Button";
-import FAQ, { type QA } from "@/components/ui/FAQ";
 import { FadeUp, RevealText } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
@@ -64,93 +65,146 @@ const FAQS: QA[] = [
   },
 ];
 
+const STEPS = [
+  ["We learn your business", "A short call about what you sell, who buys it and what they ask before buying. Send us your logo, prices and photos, or we'll help you get them."],
+  ["We design and build it", "You see the website before it goes live, and we keep adjusting it until you're happy with every page."],
+  ["It goes live", "We set it up on Google, show you how to update it, and keep it fast and secure from then on."],
+];
+
 export default function WebsitesPage() {
   return (
     <>
-      <Nav />
+      <Nav scrollAway />
       <main>
-        <WebsiteHero />
-        <div className="h-16 lg:h-24" />
-        <Industries />
+        {/* hero: white page, the website itself is the picture */}
+        <section aria-labelledby="websites-title" className="relative overflow-hidden bg-paper pt-[120px] text-ink lg:pt-[150px]">
+          <div className="container-pdn">
+            <p className="t-label flex items-center gap-2.5 text-grey-500">
+              <span className="h-2 w-2 rounded-full bg-ink" aria-hidden />
+              Websites
+            </p>
+            <div className="mt-7 grid grid-cols-12 items-end gap-x-6 gap-y-8">
+              <RevealText
+                as="h1"
+                id="websites-title"
+                immediate
+                delay={0.1}
+                className="t-hero balance col-span-12 lg:col-span-8 [&_em]:not-italic [&_em]:underline [&_em]:decoration-gold [&_em]:decoration-[0.1em] [&_em]:underline-offset-[0.1em]"
+              >
+                A website that makes people <em>pick you,</em> not the place down the road.
+              </RevealText>
+              <FadeUp className="col-span-12 lg:col-span-4" delay={0.35}>
+                <p className="t-body-lg max-w-[40ch] text-grey-700 pretty">
+                  Your website is your first impression. We build ones that look as good as your business really is, work perfectly on phones, and turn visitors into calls and bookings.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <Button href="/contact?for=website" variant="dark">Get your website</Button>
+                  <a href="#how-it-works" className="group inline-flex items-center gap-2 font-semibold">
+                    See what&apos;s inside
+                    <span className="inline-block transition-transform duration-300 group-hover:translate-y-1" aria-hidden>↓</span>
+                  </a>
+                </div>
+              </FadeUp>
+            </div>
+
+            {/* the site rises out of the bottom edge */}
+            <FadeUp delay={0.45} className="relative mt-14 lg:mt-20">
+              <div className="relative h-[440px] sm:h-[clamp(320px,52vw,700px)] overflow-hidden">
+                <div className="hidden sm:block sm:w-[86%]">
+                  <BrowserFrame>
+                    <SiteMock device="desktop" autoTour />
+                  </BrowserFrame>
+                </div>
+                <div className="absolute right-0 top-[12%] w-[58%] max-w-[300px] sm:w-[24%] sm:max-w-none max-sm:left-1/2 max-sm:top-0 max-sm:-translate-x-1/2">
+                  <PhoneFrame>
+                    <SiteMock device="phone" autoTour />
+                  </PhoneFrame>
+                </div>
+              </div>
+              <p className="absolute -top-8 right-0 hidden font-mono text-[12px] uppercase tracking-[0.06em] text-grey-500 sm:block">
+                Example website · live on this page
+              </p>
+            </FadeUp>
+          </div>
+          <div className="h-[3px] bg-ink" aria-hidden />
+        </section>
+
         <FiveSeconds />
         <DecideTabs />
         <EditDemo />
         <SearchDemo />
 
-        {/* 05 Add an assistant */}
-        <section className="pb-24 lg:pb-32">
-          <div className="container-pdn">
-            <FadeUp>
-              <Link
-                href="/ai-assistants"
-                className="group on-ink grid overflow-hidden rounded-[var(--radius-frame)] bg-ink text-paper md:grid-cols-2"
-              >
-                <div className="flex flex-col justify-between gap-10 p-8 sm:p-12 lg:p-16">
-                  <div>
-                    <p className="t-label text-paper/60">05 · Works even better with</p>
-                    <p className="t-h1 balance mt-8">Your website brings them in. An assistant answers them.</p>
-                    <p className="t-body-lg mt-6 max-w-[40ch] text-paper/70 pretty">
-                      Add an AI assistant to your website and WhatsApp, and every visitor gets an answer in seconds, even at 2am.
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-3 font-medium">
-                    See AI assistants
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink transition-transform duration-300 group-hover:translate-x-1" aria-hidden>
-                      →
-                    </span>
-                  </span>
-                </div>
-                <div data-parallax className="relative min-h-[280px] overflow-hidden">
-                  <Image src="/images/photos/door-assistant.jpg" alt="A business owner asleep on his sofa after work while his phone keeps answering messages" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
-                </div>
-              </Link>
-            </FadeUp>
-          </div>
+        {/* 05 the handover: one half brings them in, the other answers them */}
+        <section aria-label="Add an AI assistant" className="bg-paper">
+          <Link href="/ai-assistants" className="group grid min-h-[440px] md:grid-cols-2">
+            <div className="flex flex-col justify-between gap-10 px-[var(--gutter)] py-16 md:py-24 md:pr-12 xl:pl-[max(var(--gutter),calc((100vw-1440px)/2+var(--gutter)))]">
+              <p className="t-label flex items-center gap-2.5 text-grey-500">
+                <span className="h-2 w-2 rounded-full bg-ink" aria-hidden />
+                05 · Works even better with
+              </p>
+              <p className="t-display balance max-w-[10ch]">Your website brings them in.</p>
+              <p className="t-body-lg max-w-[36ch] text-grey-700 pretty">
+                Add an AI assistant to your website and WhatsApp, and every visitor gets an answer in seconds, even at 2am.
+              </p>
+            </div>
+            <div className="on-ink relative flex flex-col justify-between gap-10 overflow-hidden bg-ink px-[var(--gutter)] py-16 text-paper md:py-24 md:pl-12">
+              <span aria-hidden className="absolute -left-px top-1/2 hidden h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold text-[26px] text-ink transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0 md:flex">
+                →
+              </span>
+              <p className="t-label text-grey-300">AI assistants</p>
+              <p className="t-display balance max-w-[10ch] text-gold">An assistant answers them.</p>
+              <span className="inline-flex items-center gap-3 text-[18px] font-bold">
+                See AI assistants
+                <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden>→</span>
+              </span>
+            </div>
+          </Link>
         </section>
 
-        {/* 06 Getting started */}
-        <section className="section-pad pt-0 lg:pt-0">
+        {/* 06 getting started: three steps on a line, and the receipt */}
+        <section className="section-pad bg-gold text-ink">
           <div className="container-pdn">
             <SectionHeader
+              onColor
               index="06"
               label="Getting started"
-              title="Live in 2–4 weeks. You'll know the date before we start."
+              title={<>Live in 2–4 weeks. <span className="rounded-[14px] bg-ink px-3 text-gold [box-decoration-break:clone]">You&apos;ll know the date before we start.</span></>}
               aside="You don't need to know anything about websites. Tell us about your business and your customers; we handle the rest."
             />
-            <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-10 lg:mt-20">
-              <FadeUp as="ol" stagger={0.08} className="col-span-12 grid gap-10 md:grid-cols-3 lg:col-span-7 lg:grid-cols-1 lg:gap-0">
-                {[
-                  ["01", "We learn your business", "A short call about what you sell, who buys it and what they ask before buying. Send us your logo, prices and photos, or we'll help you get them."],
-                  ["02", "We design and build it", "You see the website before it goes live, and we keep adjusting it until you're happy with every page."],
-                  ["03", "It goes live", "We set it up on Google, show you how to update it, and keep it fast and secure from then on."],
-                ].map(([n, t, b]) => (
-                  <li key={n} className="border-t border-ink pt-6 lg:grid lg:grid-cols-[4rem_1fr] lg:gap-6 lg:py-8">
-                    <span className="t-label text-grey-500">{n}</span>
-                    <div>
-                      <p className="t-h3 mt-4 lg:mt-0">{t}</p>
-                      <p className="mt-3 max-w-[46ch] text-grey-700 pretty">{b}</p>
+            <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-14 lg:mt-24">
+              <FadeUp as="ol" stagger={0.1} className="relative col-span-12 grid gap-10 lg:col-span-7 lg:gap-12">
+                <span aria-hidden className="absolute bottom-6 left-[27px] top-6 w-[3px] bg-ink" />
+                {STEPS.map(([title, body], n) => (
+                  <li key={title} className="relative grid grid-cols-[56px_1fr] gap-6">
+                    <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-ink font-[family-name:var(--font-display)] text-[22px] font-semibold text-gold">
+                      {n + 1}
+                    </span>
+                    <div className="pt-2">
+                      <p className="t-h2">{title}</p>
+                      <p className="mt-3 max-w-[46ch] text-[17px] text-ink/85 pretty">{body}</p>
                     </div>
                   </li>
                 ))}
               </FadeUp>
+
+              {/* what's included, printed like a receipt */}
               <FadeUp className="col-span-12 lg:col-span-5">
-                <div className="on-ink rounded-[var(--radius-frame)] bg-ink p-8 text-paper lg:p-10">
-                  <p className="t-label text-paper/60">What&apos;s included</p>
-                  <ul className="mt-8 space-y-5">
+                <div className="relative rotate-[1.5deg] bg-paper px-7 pb-12 pt-8 font-mono text-[14px] shadow-[0_24px_60px_rgba(15,15,16,0.25)] [clip-path:polygon(0_0,100%_0,100%_calc(100%-10px),95%_100%,90%_calc(100%-10px),85%_100%,80%_calc(100%-10px),75%_100%,70%_calc(100%-10px),65%_100%,60%_calc(100%-10px),55%_100%,50%_calc(100%-10px),45%_100%,40%_calc(100%-10px),35%_100%,30%_calc(100%-10px),25%_100%,20%_calc(100%-10px),15%_100%,10%_calc(100%-10px),5%_100%,0_calc(100%-10px))] sm:px-9">
+                  <p className="text-center text-[13px] uppercase tracking-[0.12em]">PDN · Your website</p>
+                  <p className="mt-1 text-center text-[12px] uppercase tracking-[0.12em] text-grey-500">What&apos;s included</p>
+                  <div className="my-6 border-t-2 border-dashed border-ink/30" />
+                  <ul className="space-y-4">
                     {INCLUDED.map((item) => (
-                      <li key={item} className="flex gap-4">
-                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-paper text-ink" aria-hidden>
-                          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M5 12.5l4.5 4.5L19 7.5" />
-                          </svg>
-                        </span>
+                      <li key={item} className="grid grid-cols-[1.5rem_1fr] gap-2 leading-snug">
+                        <span aria-hidden>✓</span>
                         <span className="pretty">{item}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-8 text-sm text-paper/60">Fixed price, agreed before we start.</p>
-                  <div className="mt-8">
-                    <Button href="/contact?for=website">Get your free plan</Button>
+                  <div className="my-6 border-t-2 border-dashed border-ink/30" />
+                  <p className="font-[family-name:var(--font-display)] text-[20px] font-semibold tracking-[-0.02em]">Fixed price, agreed before we start.</p>
+                  <div className="mt-7 font-sans">
+                    <Button href="/contact?for=website" variant="dark">Get your free plan</Button>
                   </div>
                 </div>
               </FadeUp>
@@ -158,33 +212,17 @@ export default function WebsitesPage() {
           </div>
         </section>
 
-        {/* 07 FAQ */}
-        <section className="section-pad pt-0 lg:pt-0">
-          <div className="container-pdn grid grid-cols-12 gap-x-6 gap-y-12">
-            <div className="col-span-12">
-              <SectionHeader index="07" label="Fair questions" title="What people ask before getting a website." />
-            </div>
-            <div className="col-span-12 lg:col-span-8 lg:col-start-5">
-              <FAQ items={FAQS} />
-            </div>
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section className="on-ink bg-ink text-paper">
-          <div className="container-pdn py-32 lg:py-44">
-            <p className="t-label text-paper/60">Ready when you are</p>
-            <RevealText as="h2" className="t-display balance mt-8 max-w-[16ch]">
-              Let&apos;s make your website bring in customers.
-            </RevealText>
-            <div className="mt-12 flex flex-wrap items-center gap-6">
-              <Button href="/contact?for=website">Book a free call</Button>
-              <p className="text-sm text-paper/60">Free, 20 minutes. We&apos;ll look at what you have and tell you honestly what would help.</p>
-            </div>
-          </div>
-        </section>
+        <FaqIndex items={FAQS} label="07 · Fair questions" title={<>What people ask <span className="text-gold">before getting a website.</span></>} />
+        <ClosingCTA
+          tone="paper"
+          label="Ready when you are"
+          title={<>Let&apos;s make your website <em>bring in customers.</em></>}
+          href="/contact?for=website"
+          cta="Book a free call"
+        />
       </main>
       <Footer showCta={false} />
+      <Dock />
     </>
   );
 }

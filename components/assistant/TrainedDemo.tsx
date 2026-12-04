@@ -47,12 +47,12 @@ function answer({ sundays, fee, formal, pidgin }: S) {
 
 function Toggle({ label, hint, value, options, onChange }: { label: string; hint: string; value: boolean; options: [string, string]; onChange: (v: boolean) => void }) {
   return (
-    <div className="flex flex-col gap-3 border-b border-grey-200 py-5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 border-b-2 border-ink/10 py-5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="font-medium">{label}</p>
+        <p className="font-bold">{label}</p>
         <p className="text-sm text-grey-500">{hint}</p>
       </div>
-      <div role="radiogroup" aria-label={label} className="inline-flex w-fit shrink-0 rounded-full border border-grey-200 bg-paper p-1">
+      <div role="radiogroup" aria-label={label} className="inline-flex w-fit shrink-0 rounded-full border-2 border-ink bg-paper p-1">
         {options.map((o, i) => {
           const selected = (i === 0) === value;
           return (
@@ -62,7 +62,7 @@ function Toggle({ label, hint, value, options, onChange }: { label: string; hint
               role="radio"
               aria-checked={selected}
               onClick={() => onChange(i === 0)}
-              className={`h-9 rounded-full px-4 text-[14px] font-medium transition-colors duration-200 ${selected ? "bg-ink text-paper" : "text-grey-700 hover:text-ink"}`}
+              className={`h-9 rounded-full px-4 text-[14px] font-medium transition-colors duration-200 ${selected ? "bg-ink text-gold" : "text-grey-700 hover:text-ink"}`}
             >
               {o}
             </button>
@@ -93,21 +93,22 @@ export default function TrainedDemo() {
   const set = (k: keyof S) => (v: boolean) => setS((x) => ({ ...x, [k]: v }));
 
   return (
-    <section className="section-pad pt-0 lg:pt-0">
+    <section className="section-pad bg-gold text-ink">
       <div className="container-pdn">
         <SectionHeader
           index="03"
           label="Trained on your business"
-          title="It only says what you'd say. Try it."
+          onColor
+          title={<>It only says what you&apos;d say. <span className="rounded-[14px] bg-ink px-3 text-gold [box-decoration-break:clone]">Try it.</span></>}
           aside="Your assistant learns your prices, hours, rules and way of talking, not random answers from the internet. Change the settings below and watch the reply change."
         />
 
         <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-8 lg:mt-20">
           {/* settings */}
-          <div className="col-span-12 rounded-[var(--radius-frame)] border border-grey-200 bg-white p-6 sm:p-8 lg:col-span-6 lg:p-10">
-            <div className="mb-2 flex items-center justify-between">
-              <p className="t-label text-grey-500">Your assistant&apos;s settings</p>
-              <p className="t-label text-grey-500">Prime Homes Realty</p>
+          <div className="col-span-12 rounded-[32px] border-[3px] border-ink bg-paper p-6 shadow-[8px_8px_0_0_var(--color-ink)] sm:p-8 lg:col-span-6 lg:p-10">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <p className="t-label inline-flex items-center gap-2 text-ink"><span className="h-2 w-2 rounded-full bg-ink" aria-hidden />Your assistant&apos;s settings</p>
+              <p className="t-label rounded-full border-2 border-ink px-2.5 py-1 text-ink">Prime Homes Realty</p>
             </div>
             <Toggle label="Open on Sundays?" hint="Your opening days" value={s.sundays} options={["Yes", "No"]} onChange={set("sundays")} />
             <Toggle label="Viewing fee" hint="Your prices" value={!s.fee} options={["Free", "₦10,000"]} onChange={(v) => set("fee")(!v)} />
@@ -117,31 +118,31 @@ export default function TrainedDemo() {
 
           {/* live chat */}
           <div className="col-span-12 lg:col-span-6">
-            <div className="flex h-full flex-col rounded-[var(--radius-frame)] bg-ink p-6 text-paper sm:p-8 lg:p-10">
-              <div className="flex items-center gap-3 border-b border-grey-700 pb-5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-paper">
+            <div className="on-ink flex h-full flex-col rounded-[32px] border-[3px] border-ink bg-ink p-6 text-paper sm:p-8 lg:p-10">
+              <div className="flex items-center gap-3 border-b border-paper/15 pb-5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold">
                   <LogoMark className="h-5 w-5 text-ink" title="" />
                 </span>
                 <div className="leading-tight">
                   <p className="font-medium">Prime Homes Realty</p>
-                  <p className="text-sm text-paper/60">AI assistant · replies in seconds</p>
+                  <p className="flex items-center gap-1.5 text-sm text-grey-300"><span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden />AI assistant · replies in seconds</p>
                 </div>
               </div>
               <div className="flex flex-1 flex-col justify-end gap-3 pt-8" aria-live="polite">
                 <div>
-                  <p className="mb-1.5 text-[12px] text-paper/50">A customer</p>
+                  <p className="mb-1.5 text-[12px] text-paper/80">A customer</p>
                   <p className="w-fit max-w-[85%] rounded-2xl rounded-tl-md bg-grey-700 px-4 py-3 text-[15px] leading-snug">{QUESTION}</p>
                 </div>
                 <div className="flex flex-col items-end">
-                  <p className="mb-1.5 text-[12px] text-paper/50">Your AI assistant</p>
+                  <p className="mb-1.5 text-[12px] text-paper/80">Your AI assistant</p>
                   {typing ? (
-                    <div className="flex gap-1 rounded-2xl rounded-tr-md bg-paper px-4 py-4" aria-label="Assistant is typing">
+                    <div className="flex gap-1 rounded-2xl rounded-tr-md bg-gold px-4 py-4" aria-label="Assistant is typing">
                       {[0, 1, 2].map((d) => (
                         <span key={d} className="typing-dot h-1.5 w-1.5 rounded-full bg-ink" style={{ animationDelay: `${d * 140}ms` }} />
                       ))}
                     </div>
                   ) : (
-                    <p key={shown} className="max-w-[92%] animate-[bubble_.35s_var(--ease-out-expo)] rounded-2xl rounded-tr-md bg-paper px-4 py-3 text-[15px] leading-snug text-ink">
+                    <p key={shown} className="max-w-[92%] animate-[bubble_.35s_var(--ease-out-expo)] rounded-2xl rounded-tr-md bg-gold px-4 py-3 text-[15px] leading-snug text-ink">
                       {shown}
                     </p>
                   )}

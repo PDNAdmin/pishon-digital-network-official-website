@@ -1,0 +1,61 @@
+# PDN colour photography verification
+
+HSV saturation and Rec. 709 luminance deviation are measured on a 0–255 scale. Fully transparent pixels are excluded. Sizes refer to the decoded files.
+
+| File | Before size | After size | HSV saturation before | After | Luminance SD before | After | KiB | Result |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| avatars/avatar-01.jpg | 512×512 | 512×512 | 0.0 | 79.0 | 52.4 | 57.0 | 50 | Pass |
+| avatars/avatar-02.jpg | 512×512 | 512×512 | 0.0 | 69.9 | 59.3 | 73.8 | 40 | Pass |
+| avatars/avatar-03.jpg | 512×512 | 512×512 | 0.0 | 124.3 | 54.6 | 65.4 | 79 | Pass |
+| avatars/avatar-04.jpg | 512×512 | 512×512 | 0.0 | 89.1 | 70.3 | 73.7 | 61 | Pass |
+| avatars/avatar-05.jpg | 512×512 | 512×512 | 0.0 | 83.9 | 68.3 | 71.8 | 58 | Pass |
+| avatars/avatar-06.jpg | 512×512 | 512×512 | 0.0 | 92.0 | 51.1 | 59.7 | 58 | Pass |
+| avatars/avatar-07.jpg | 512×512 | 512×512 | 0.0 | 104.0 | 57.3 | 63.1 | 64 | Pass |
+| avatars/avatar-08.jpg | 512×512 | 512×512 | 0.0 | 94.6 | 61.4 | 66.2 | 52 | Pass |
+| avatars/avatar-09.jpg | 512×512 | 512×512 | 0.0 | 86.8 | 52.8 | 63.1 | 41 | Pass |
+| avatars/avatar-10.jpg | 512×512 | 512×512 | 0.0 | 70.2 | 53.8 | 69.0 | 48 | Pass |
+| broll/lagos-dusk.jpg | 1920×1080 | 1920×1080 | 0.0 | 72.1 | 36.8 | 60.7 | 302 | Pass |
+| broll/lagos-night-traffic.jpg | 1920×1080 | 1920×1080 | 0.0 | 128.2 | 48.6 | 55.5 | 292 | Pass |
+| broll/lekki-sunrise.jpg | 1920×1080 | 1920×1080 | 0.0 | 50.7 | 62.9 | 72.7 | 205 | Pass |
+| broll/office-morning-busy.jpg | 1920×1080 | 1920×1080 | 0.0 | 57.3 | 58.9 | 71.3 | 249 | Pass |
+| broll/office-night-empty.jpg | 1920×1080 | 1920×1080 | 0.0 | 72.0 | 52.8 | 66.5 | 190 | Pass |
+| chat/clinic-room.jpg | 1080×1350 | 1080×1350 | 0.0 | 51.9 | 44.5 | 56.8 | 228 | Pass |
+| chat/hotel-deluxe-room.jpg | 1080×1350 | 1080×1350 | 0.0 | 97.2 | 47.1 | 58.3 | 195 | Pass |
+| chat/property-bedroom.jpg | 1080×1350 | 1080×1350 | 0.0 | 57.6 | 49.2 | 57.6 | 175 | Pass |
+| chat/property-kitchen.jpg | 1080×1350 | 1080×1350 | 0.0 | 60.6 | 42.9 | 58.3 | 169 | Pass |
+| chat/property-livingroom.jpg | 1080×1350 | 1080×1350 | 0.0 | 51.8 | 44.5 | 57.1 | 224 | Pass |
+| photos/about-team-placeholder.jpg | 1122×1402 | 1122×1402 | 0.0 | 58.8 | 68.1 | 79.4 | 223 | Pass |
+| photos/door-assistant.jpg | 1448×1086 | 1448×1086 | 0.0 | 97.8 | 40.7 | 56.0 | 227 | Pass |
+| photos/door-website.jpg | 1448×1086 | 1448×1086 | 0.0 | 77.0 | 48.7 | 68.4 | 164 | Pass |
+| photos/final-cta-night.jpg | 1913×822 | 1913×822 | 0.0 | 37.3 | 28.6 | 56.2 | 238 | Pass |
+| photos/hero-clinic-mobile.jpg | 783×1392 | 783×1392 | 0.0 | 54.3 | 49.3 | 67.0 | 134 | Pass |
+| photos/hero-clinic.jpg | 1122×1402 | 1122×1402 | 0.0 | 55.8 | 51.9 | 68.9 | 196 | Pass |
+| photos/hero-restaurant-mobile.jpg | 783×1392 | 783×1392 | 0.0 | 77.9 | 54.5 | 63.9 | 185 | Pass |
+| photos/hero-restaurant.jpg | 1122×1402 | 1122×1402 | 0.0 | 73.8 | 55.1 | 64.5 | 250 | Pass |
+| photos/hero-salon-mobile.jpg | 783×1392 | 783×1392 | 0.0 | 48.1 | 59.7 | 72.2 | 121 | Pass |
+| photos/hero-salon.jpg | 1122×1402 | 1122×1402 | 0.0 | 46.1 | 60.8 | 74.3 | 165 | Pass |
+| photos/hero-shop-mobile.jpg | 783×1392 | 783×1392 | 0.0 | 54.5 | 48.8 | 60.6 | 110 | Pass |
+| photos/hero-shop.jpg | 1122×1402 | 1122×1402 | 0.0 | 56.3 | 52.2 | 65.3 | 149 | Pass |
+| photos/pain-1-busy-hands.jpg | 1254×1254 | 1254×1254 | 0.0 | 53.7 | 60.1 | 73.7 | 185 | Pass |
+| plates/plate-customer-night-16x9-cut.png | 1920×1080 | 1920×1080 | 0.0 | 116.1 | 41.4 | 67.2 | 4671 | Pass |
+| plates/plate-customer-night-9x16-cut.png | 1080×1920 | 1080×1920 | 0.0 | 108.3 | 47.3 | 59.3 | 3661 | Pass |
+| plates/plate-hand-closeup-16x9-cut.png | 1920×1080 | 1920×1080 | 0.0 | 86.1 | 29.0 | 58.1 | 2330 | Pass |
+| plates/plate-hand-closeup-9x16-cut.png | 1080×1920 | 1080×1920 | 0.0 | 31.5 | 37.3 | 57.7 | 1190 | Pass |
+| plates/plate-owner-morning-16x9-cut.png | 1920×1080 | 1920×1080 | 0.0 | 102.9 | 62.1 | 64.1 | 5074 | Pass |
+| plates/plate-owner-morning-9x16-cut.png | 1080×1920 | 1080×1920 | 0.0 | 120.9 | 56.5 | 57.8 | 3847 | Pass |
+| posters/testimonial-clinic-placeholder-mobile.jpg | 522×928 | 522×928 | 0.0 | 93.4 | 62.8 | 75.8 | 63 | Pass |
+| posters/testimonial-clinic-placeholder.jpg | 1672×941 | 1672×941 | 0.0 | 48.7 | 53.3 | 63.4 | 115 | Pass |
+| posters/testimonial-hotel-placeholder-mobile.jpg | 522×928 | 522×928 | 0.4 | 67.0 | 39.7 | 56.1 | 93 | Pass |
+| posters/testimonial-hotel-placeholder.jpg | 1672×941 | 1672×941 | 0.2 | 71.1 | 41.8 | 58.7 | 181 | Pass |
+| posters/testimonial-law-placeholder-mobile.jpg | 522×928 | 522×928 | 0.6 | 95.7 | 46.9 | 57.2 | 80 | Pass |
+| posters/testimonial-law-placeholder.jpg | 1672×941 | 1672×941 | 0.3 | 57.5 | 50.2 | 67.8 | 136 | Pass |
+| posters/testimonial-realestate-placeholder-mobile.jpg | 522×928 | 522×928 | 0.4 | 77.1 | 65.0 | 65.3 | 100 | Pass |
+| posters/testimonial-realestate-placeholder.jpg | 1672×941 | 1672×941 | 0.3 | 47.6 | 55.0 | 61.2 | 198 | Pass |
+| posters/testimonial-restaurant-placeholder-mobile.jpg | 522×928 | 522×928 | 0.0 | 68.2 | 45.9 | 63.9 | 70 | Pass |
+| posters/testimonial-restaurant-placeholder.jpg | 1672×941 | 1672×941 | 0.0 | 62.4 | 47.6 | 60.3 | 139 | Pass |
+| posters/testimonial-salon-placeholder-mobile.jpg | 522×928 | 522×928 | 0.0 | 83.0 | 50.8 | 60.0 | 76 | Pass |
+| posters/testimonial-salon-placeholder.jpg | 1672×941 | 1672×941 | 0.0 | 60.8 | 61.9 | 75.7 | 149 | Pass |
+| posters/testimonial-shop-placeholder-mobile.jpg | 522×928 | 522×928 | 0.0 | 103.6 | 43.6 | 61.6 | 83 | Pass |
+| posters/testimonial-shop-placeholder.jpg | 1672×941 | 1672×941 | 0.0 | 56.2 | 58.7 | 77.3 | 151 | Pass |
+| ui/after.jpg | 780×598 | 780×598 | 4.3 | 134.3 | 57.9 | 66.5 | 108 | Pass |
+| ui/before.jpg | 780×598 | 780×598 | 0.3 | 88.0 | 56.7 | 85.0 | 138 | Pass |
