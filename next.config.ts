@@ -9,15 +9,20 @@ const isDev = process.env.NODE_ENV !== "production";
  * - 'unsafe-eval' only in development (hot reload)
  * - frame-ancestors 'none': nobody can load our site inside a hidden frame (clickjacking / phishing)
  * - form-action 'self': forms can only submit to us
- * When adding analytics (GA4, Meta Pixel) or a booking widget (Cal.com), add their domains here.
+ * Google Analytics domains are added only when NEXT_PUBLIC_GA_ID is set.
+ * When adding other tools (Meta Pixel, Cal.com), add their domains here.
  */
+const ga = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_ID?.trim() ?? "");
+const GA_SCRIPT = ga ? " https://www.googletagmanager.com" : "";
+const GA_CONNECT = ga ? " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" : "";
+const GA_IMG = ga ? " https://*.google-analytics.com https://www.googletagmanager.com" : "";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${GA_SCRIPT}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${GA_IMG}`,
   "font-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self'${GA_CONNECT}`,
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
   "frame-src 'none'",

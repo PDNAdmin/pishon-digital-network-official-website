@@ -45,7 +45,7 @@ export default function WorkPage() {
                   <p className="t-body-lg mt-8 max-w-[46ch] text-ink/85 pretty">
                     A good-looking website that nobody calls from is a failure. So we measure every project by what changed for the business: more calls, more bookings, faster replies.
                   </p>
-                  <a href="#projects" className="group mt-8 inline-flex items-center gap-2 font-semibold">
+                  <a href="#projects" className="group mt-6 inline-flex items-center gap-2 py-2 font-semibold">
                     See all {CASES.length} projects
                     <span className="inline-block transition-transform duration-300 group-hover:translate-y-1" aria-hidden>↓</span>
                   </a>

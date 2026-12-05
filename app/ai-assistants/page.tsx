@@ -129,7 +129,7 @@ export default function AIAssistantsPage() {
               </p>
               <div className="col-span-12 flex flex-wrap items-center gap-x-6 gap-y-4 md:col-span-5 md:justify-end">
                 <Button href="/contact?for=assistant">Get your assistant</Button>
-                <a href="#how-it-works" className="group inline-flex items-center gap-2 font-semibold">
+                <a href="#how-it-works" className="group -my-2 inline-flex items-center gap-2 py-2 font-semibold">
                   See how it works
                   <span className="inline-block transition-transform duration-300 group-hover:translate-y-1" aria-hidden>↓</span>
                 </a>

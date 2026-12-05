@@ -63,7 +63,7 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
               <ul className="space-y-3">
                 {c.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="hover:text-gold transition-colors">
+                    <Link href={l.href} className="-my-1.5 inline-block py-1.5 transition-colors hover:text-gold">
                       {l.label}
                     </Link>
                   </li>
@@ -74,13 +74,13 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
           <div className="col-span-12 lg:col-span-3">
             <p className="t-label mb-5 text-paper/80">Talk to us</p>
             <ul className="space-y-3">
-              <li><a href={`mailto:${site.email}`} className="hover:text-gold transition-colors">{site.email}</a></li>
-              <li><a href={site.whatsappHref} className="hover:text-gold transition-colors">WhatsApp {site.whatsappDisplay}</a></li>
-              <li><a href={site.phoneHref} className="hover:text-gold transition-colors">{site.phoneDisplay}</a></li>
+              <li><a href={`mailto:${site.email}`} className="-my-1.5 inline-block py-1.5 transition-colors hover:text-gold">{site.email}</a></li>
+              <li><a href={site.whatsappHref} className="-my-1.5 inline-block py-1.5 transition-colors hover:text-gold">WhatsApp {site.whatsappDisplay}</a></li>
+              <li><a href={site.phoneHref} className="-my-1.5 inline-block py-1.5 transition-colors hover:text-gold">{site.phoneDisplay}</a></li>
             </ul>
             <ul className="mt-6 flex gap-5">
               {site.socials.map((s) => (
-                <li key={s.label}><a href={s.href} className="t-label text-paper/90 hover:text-gold transition-colors">{s.label}</a></li>
+                <li key={s.label}><a href={s.href} className="t-label -my-2.5 inline-block py-2.5 text-paper/90 transition-colors hover:text-gold">{s.label}</a></li>
               ))}
             </ul>
           </div>

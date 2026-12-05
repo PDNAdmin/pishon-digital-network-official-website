@@ -33,17 +33,17 @@ export default function Dock() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => window.dispatchEvent(new Event(MENU_TOGGLE))}
-        className="flex h-[52px] items-center gap-2 rounded-full px-4 text-[15px] font-medium transition-colors hover:bg-paper/10"
+        className="flex h-[52px] shrink-0 items-center gap-2 rounded-full px-3 text-[15px] font-medium transition-colors hover:bg-paper/10 sm:px-4"
       >
         <span className="h-2 w-2 rounded-full bg-gold" aria-hidden />
-        <span className="text-grey-300">Open:</span> {open ? "Close" : "Menu"}
+        <span className="text-grey-300 max-[380px]:hidden">Open:</span> {open ? "Close" : "Menu"}
       </button>
 
       <Link
         href="/contact"
         data-magnetic
         data-dock-cta
-        className="flex h-[52px] flex-1 items-center justify-center whitespace-nowrap rounded-full bg-gold px-5 text-[15px] font-bold text-ink transition-colors hover:bg-paper sm:flex-none"
+        className="flex h-[52px] min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-gold px-4 text-[15px] sm:px-5 font-bold text-ink transition-colors hover:bg-paper sm:flex-none"
       >
         Book a free call
       </Link>

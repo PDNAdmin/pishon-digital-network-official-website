@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
+import { site } from "@/lib/site";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Cursor from "@/components/motion/Cursor";
 import MicroFX from "@/components/motion/MicroFX";
@@ -29,7 +31,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pishondigital.com"),
+  metadataBase: new URL(site.url),
   title: {
     default: "PDN · Websites people trust & assistants that answer your customers",
     template: "%s · PDN",
@@ -60,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MicroFX />
         {children}
         <PageTransition />
+        <GoogleAnalytics />
       </body>
     </html>
   );

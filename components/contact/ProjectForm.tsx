@@ -12,6 +12,7 @@
  * - a live "N of 6 answered" next to the button
  * Spam: honeypot + minimum fill time, checked again on the server (/api/lead).
  */
+import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { BUDGETS, CURRENCIES, SOURCES, STARTS, type Currency, type Interest } from "@/lib/inquiry";
@@ -57,9 +58,6 @@ const PLACEHOLDER: Record<Interest, string> = {
   updates: "e.g. What your business does and what you're thinking about for later.",
 };
 
-function track(event: string, data?: Record<string, unknown>) {
-  if (typeof window !== "undefined") (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event, ...data });
-}
 
 /* ---------- small parts ---------- */
 
@@ -191,6 +189,7 @@ export default function ProjectForm({ interest = "both" }: { interest?: Interest
       setLimited(res.status === 429);
       if (!res.ok) throw new Error("bad response");
       setStatus("done");
+      track("generate_lead", { form: "contact" });
       try { sessionStorage.removeItem(DRAFT_KEY); } catch {}
       track("form_submit", { form: "inquiry", interest, start: v.start, source: v.source });
       window.dispatchEvent(new Event(SENT_EVENT));

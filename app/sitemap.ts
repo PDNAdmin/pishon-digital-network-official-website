@@ -1,7 +1,8 @@
+import { site } from "@/lib/site";
 import type { MetadataRoute } from "next";
 import { CASES } from "@/lib/work";
 
-const BASE = "https://pishondigital.com"; // TODO [CONFIRM]: final domain
+const BASE = site.url;
 
 /** Tells Google which pages exist. Placeholder case studies are left out until they're real. */
 export default function sitemap(): MetadataRoute.Sitemap {

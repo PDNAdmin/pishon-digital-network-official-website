@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import Button from "@/components/ui/Button";
@@ -19,10 +20,6 @@ const CHANNELS: { v: Channel; label: string; placeholder: string; type: string }
   { v: "email", label: "Email", placeholder: "you@business.com", type: "email" },
 ];
 
-function track(event: string, data?: Record<string, unknown>) {
-  // TODO: wire to Meta Pixel / GA4 / Google Ads (see copy/04-contact-sales-page.md "Build & tracking notes")
-  if (typeof window !== "undefined") (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event, ...data });
-}
 
 function Pill({ selected, children, onClick }: { selected: boolean; children: React.ReactNode; onClick: () => void }) {
   return (
@@ -92,6 +89,7 @@ export default function LeadForm({ defaultNeed = "both", formId = "lead" }: { de
       setLimited(res.status === 429);
       if (!res.ok) throw new Error("bad response");
       setStatus("done");
+      track("generate_lead", { form: "free-plan" });
       track("form_submit", { form: formId, need });
       track("form_success", { form: formId, need });
     } catch {
