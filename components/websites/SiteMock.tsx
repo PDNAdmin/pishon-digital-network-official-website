@@ -179,7 +179,7 @@ function SiteContent({ phone, d, hl }: { phone: boolean; d: SiteData; hl?: SiteK
                 <p className="text-[17px] font-medium">{s.n}</p>
                 <div className="mt-3 flex items-baseline justify-between">
                   <span className="text-[22px] font-semibold tracking-[-0.01em] transition-colors duration-500" style={{ color: hl === "whitening" && s.k === "whitening" ? "#A8871F" : undefined }}>{s.p}</span>
-                  <span className="text-[14px] text-[#888]">{s.t}</span>
+                  <span className="text-[14px] text-[#666]">{s.t}</span>
                 </div>
                 {s.k === "whitening" && <Ring show={hl === "whitening"} round={18} />}
               </div>
@@ -218,7 +218,7 @@ function SiteContent({ phone, d, hl }: { phone: boolean; d: SiteData; hl?: SiteK
               <figure key={r.n} className="rounded-2xl bg-white p-6">
                 <Stars />
                 <blockquote className="mt-3 text-[17px] leading-[1.45]">“{r.q}”</blockquote>
-                <figcaption className="mt-4 text-[14px] text-[#777]">{r.n} · Google review</figcaption>
+                <figcaption className="mt-4 text-[14px] text-[#666]">{r.n} · Google review</figcaption>
               </figure>
             ))}
           </div>

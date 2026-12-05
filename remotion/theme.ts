@@ -7,7 +7,7 @@ export const C = {
   white: "#FFFFFF",
   g900: "#1A1A1C",
   g700: "#3A3A3C",
-  g500: "#77767A",
+  g500: "#66656A", // 5.2:1 on paper (was #77767A, 4.1:1)
   g300: "#C9C7C0",
   g200: "#E3E1DB",
   gold: "#D4AF37",

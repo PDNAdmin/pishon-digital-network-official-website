@@ -9,11 +9,13 @@ export default function LiveClock({ className = "" }: { className?: string }) {
     const id = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(id);
   }, []);
-  if (!now) return <span className={className} aria-hidden />;
-  const time = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  // reserve the width before the time is known, so nothing shifts when it appears
+  const time = now ? now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "12:00 AM";
   return (
-    <span className={className}>
-      <span className="tabular-nums">{time}</span>
+    <span className={`inline-block min-w-[8ch] ${className}`}>
+      <span className={`tabular-nums transition-opacity duration-300 ${now ? "opacity-100" : "opacity-0"}`} aria-hidden={!now}>
+        {time}
+      </span>
     </span>
   );
 }

@@ -106,7 +106,7 @@ export function SneakerAfter() {
     return (
       <div ref={rootEl} className="absolute inset-0 flex flex-col overflow-hidden bg-[#fafaf7] font-[family-name:var(--font-display)] text-[#0f0f10]">
         <div className="flex items-center justify-between px-4 pb-2 pt-4">
-          <span className="text-[22px] font-bold italic tracking-[-0.06em]">STRIDE<span className="text-[#ff6a3d]">.</span></span>
+          <span className="text-[22px] font-bold italic tracking-[-0.06em]">STRIDE<span className="text-[#c2410c]">.</span></span>
           <BagIcon bag={bag} className="h-10 w-10" badge="h-5 min-w-5 text-[11px] -right-1 -top-1" />
         </div>
         <div className="flex gap-5 border-b-2 border-[#0f0f10] px-4 pb-2 text-[14px] font-semibold">
@@ -115,7 +115,7 @@ export function SneakerAfter() {
               {k}
             </button>
           ))}
-          <span className="pb-1 text-[#ff6a3d]">Sale</span>
+          <span className="pb-1 text-[#c2410c]">Sale</span>
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col px-4 pt-3">
@@ -175,14 +175,14 @@ export function SneakerAfter() {
     <div ref={rootEl} className="absolute inset-0 flex flex-col overflow-hidden bg-[#fafaf7] font-[family-name:var(--font-display)] text-[#0f0f10] [container-type:inline-size]">
       {/* nav */}
       <div className="flex items-center justify-between border-b-2 border-[#0f0f10] px-[3cqw] py-[1.6cqw]">
-        <span className="text-[2.6cqw] font-bold italic tracking-[-0.06em]">STRIDE<span className="text-[#ff6a3d]">.</span></span>
+        <span className="text-[2.6cqw] font-bold italic tracking-[-0.06em]">STRIDE<span className="text-[#c2410c]">.</span></span>
         <div className="flex gap-[2.4cqw] text-[1.45cqw] font-semibold">
           {(["Men", "Women", "Kids"] as Cat[]).map((k) => (
             <button key={k} type="button" onClick={() => setCat(k)} className={`border-b-2 pb-[0.2cqw] ${cat === k ? "border-[#0f0f10]" : "border-transparent opacity-60 hover:opacity-100"}`}>
               {k}
             </button>
           ))}
-          <span className="text-[#ff6a3d]">Sale</span>
+          <span className="text-[#c2410c]">Sale</span>
         </div>
         <BagIcon bag={bag} className="h-[4cqw] w-[4cqw]" badge="h-[2.3cqw] min-w-[2.3cqw] text-[1.2cqw] -right-[0.8cqw] -top-[0.8cqw]" />
       </div>
