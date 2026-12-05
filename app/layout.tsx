@@ -55,7 +55,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${satoshi.variable} ${interTight.variable} ${jetbrains.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${satoshi.variable} ${interTight.variable} ${jetbrains.variable}`}>
       <body>
         <SmoothScroll />
         <Cursor />

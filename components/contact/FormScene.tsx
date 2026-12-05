@@ -5,7 +5,7 @@
  * - floats slowly and leans toward the pointer
  * - while the visitor types, the dots "type" back (window event "pdn:typing")
  * - when the inquiry is sent, the bubble does one full turn (window event "pdn:sent")
- * Same rules as HeroScene: loads after idle, renders only while visible, one still frame for
+ * Same rules as the old live hero scene: loads after idle, renders only while visible, one still frame for
  * reduced motion, nothing if WebGL is unavailable.
  */
 import { useEffect, useRef } from "react";

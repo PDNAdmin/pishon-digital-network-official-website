@@ -219,3 +219,51 @@ html.lenis, html.lenis body { height: auto; }
 
 /* v2 hero: hidden until the cursor intro has placed everything (see Hero.tsx; <noscript> undoes it) */
 .hero-pre [data-drag], .hero-pre [data-chip] { visibility: hidden; }
+
+/* ---- homepage loader (components/home/HomeLoader.tsx): hidden unless the boot script asks ---- */
+.pdn-boot { display: none; }
+html[data-boot] { overflow: hidden; }
+html[data-boot] .pdn-boot { display: block; }
+.boot-block { clip-path: inset(0 100% 100% 0); animation: boot-clip 0.46s cubic-bezier(0.65,0,0.35,1) var(--bd) both; }
+.boot-sel { opacity: 0; animation: boot-sel 0.75s linear calc(var(--bd) - 0.06s) both; }
+.boot-agent { translate: var(--ex) var(--ey); animation: boot-agent 1.5s cubic-bezier(0.65,0,0.35,1) var(--ad) both; }
+.boot-press { animation: boot-press 1.5s linear var(--ad) both; }
+.boot-title { font-size: min(15.6dvh, 7.8vw); }
+@media (max-width: 639px) { .boot-title { font-size: min(11.7dvh, 10vw); } [data-boot-block='card3'] { display: none; } }
+@keyframes boot-clip { to { clip-path: inset(0 0 0 0); } }
+@keyframes boot-sel { 0% { opacity: 0; } 10%, 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes boot-agent { 0% { translate: var(--ex) var(--ey); } 20%, 24% { translate: var(--a0x) var(--a0y); } 53.3% { translate: var(--a1x) var(--a1y); } 70% { translate: var(--b0x) var(--b0y); } 100% { translate: var(--b1x) var(--b1y); } }
+@keyframes boot-press { 0%, 19% { scale: 1; } 23%, 52% { scale: 0.8; } 56%, 69% { scale: 1; } 72%, 97% { scale: var(--p2, 0.8); } 100% { scale: 1; } }
+[data-boot-block='nav'] { left: 4.00vw; top: 5.00dvh; width: 92.00vw; height: 7.50dvh; }
+[data-boot-block='title'] { left: 4.00vw; top: 19.00dvh; width: 70.00vw; height: 20.00dvh; }
+[data-boot-block='intro'] { left: 4.00vw; top: 42.00dvh; width: 48.00vw; height: 7.00dvh; }
+[data-boot-block='card1'] { left: 4.00vw; top: 55.00dvh; width: 29.00vw; height: 27.00dvh; }
+[data-boot-block='card2'] { left: 35.50vw; top: 55.00dvh; width: 29.00vw; height: 27.00dvh; }
+[data-boot-block='card3'] { left: 67.00vw; top: 55.00dvh; width: 29.00vw; height: 27.00dvh; }
+[data-agent='pdn'] { --ex: -60px; --ey: 10dvh; --ad: 0.15s; --p2: 0.8; --a0x: 4.00vw; --a0y: 5.00dvh; --a1x: 96.00vw; --a1y: 12.50dvh; --b0x: 67.00vw; --b0y: 55.00dvh; --b1x: 96.00vw; --b1y: 82.00dvh; }
+[data-boot-block='nav'] { --bd: 0.51s; }
+[data-boot-block='card3'] { --bd: 1.20s; }
+[data-agent='reply'] { --ex: calc(100vw + 40px); --ey: 25dvh; --ad: 0.22s; --p2: 1; --a0x: 4.00vw; --a0y: 19.00dvh; --a1x: 74.00vw; --a1y: 39.00dvh; --b0x: 74.00vw; --b0y: 39.00dvh; --b1x: 74.00vw; --b1y: 39.00dvh; }
+[data-boot-block='title'] { --bd: 0.58s; }
+[data-agent='booking'] { --ex: 20vw; --ey: calc(100dvh + 60px); --ad: 0.29s; --p2: 1; --a0x: 4.00vw; --a0y: 55.00dvh; --a1x: 33.00vw; --a1y: 82.00dvh; --b0x: 33.00vw; --b0y: 82.00dvh; --b1x: 33.00vw; --b1y: 82.00dvh; }
+[data-boot-block='card1'] { --bd: 0.65s; }
+[data-agent='followup'] { --ex: calc(100vw + 40px); --ey: 70dvh; --ad: 0.36s; --p2: 0.8; --a0x: 4.00vw; --a0y: 42.00dvh; --a1x: 52.00vw; --a1y: 49.00dvh; --b0x: 35.50vw; --b0y: 55.00dvh; --b1x: 64.50vw; --b1y: 82.00dvh; }
+[data-boot-block='intro'] { --bd: 0.72s; }
+[data-boot-block='card2'] { --bd: 1.41s; }
+@media (max-width: 639px) {
+  [data-boot-block='nav'] { left: 5.00vw; top: 4.00dvh; width: 90.00vw; height: 6.00dvh; }
+  [data-boot-block='title'] { left: 5.00vw; top: 15.00dvh; width: 90.00vw; height: 15.00dvh; }
+  [data-boot-block='intro'] { left: 5.00vw; top: 33.00dvh; width: 90.00vw; height: 6.00dvh; }
+  [data-boot-block='card1'] { left: 5.00vw; top: 43.00dvh; width: 90.00vw; height: 16.50dvh; }
+  [data-boot-block='card2'] { left: 5.00vw; top: 62.00dvh; width: 90.00vw; height: 16.50dvh; }
+  [data-agent='pdn'] { --ex: -60px; --ey: 10dvh; --ad: 0.15s; --p2: 1; --a0x: 5.00vw; --a0y: 4.00dvh; --a1x: 95.00vw; --a1y: 10.00dvh; --b0x: 95.00vw; --b0y: 10.00dvh; --b1x: 95.00vw; --b1y: 10.00dvh; }
+  [data-boot-block='nav'] { --bd: 0.51s; }
+  [data-agent='reply'] { --ex: calc(100vw + 40px); --ey: 25dvh; --ad: 0.22s; --p2: 1; --a0x: 5.00vw; --a0y: 15.00dvh; --a1x: 95.00vw; --a1y: 30.00dvh; --b0x: 95.00vw; --b0y: 30.00dvh; --b1x: 95.00vw; --b1y: 30.00dvh; }
+  [data-boot-block='title'] { --bd: 0.58s; }
+  [data-agent='booking'] { --ex: 20vw; --ey: calc(100dvh + 60px); --ad: 0.29s; --p2: 1; --a0x: 5.00vw; --a0y: 43.00dvh; --a1x: 95.00vw; --a1y: 59.50dvh; --b0x: 95.00vw; --b0y: 59.50dvh; --b1x: 95.00vw; --b1y: 59.50dvh; }
+  [data-boot-block='card1'] { --bd: 0.65s; }
+  [data-agent='followup'] { --ex: calc(100vw + 40px); --ey: 70dvh; --ad: 0.36s; --p2: 0.8; --a0x: 5.00vw; --a0y: 33.00dvh; --a1x: 95.00vw; --a1y: 39.00dvh; --b0x: 5.00vw; --b0y: 62.00dvh; --b1x: 95.00vw; --b1y: 78.50dvh; }
+  [data-boot-block='intro'] { --bd: 0.72s; }
+  [data-boot-block='card2'] { --bd: 1.41s; }
+}
+@media (prefers-reduced-motion: reduce) { .pdn-boot { display: none !important; } html[data-boot] { overflow: auto; } }

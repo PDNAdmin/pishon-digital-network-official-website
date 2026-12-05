@@ -13,12 +13,14 @@ import FinalCTA from "@/components/home/FinalCTA";
 import Industries from "@/components/home/Industries";
 import Statement from "@/components/home/Statement";
 import Dock from "@/components/layout/Dock";
+import HomeLoader from "@/components/home/HomeLoader";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
     <>
+      <HomeLoader />
       <Nav dark scrollAway />
       <main>
         <Hero />

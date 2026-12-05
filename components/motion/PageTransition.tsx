@@ -280,7 +280,7 @@ export default function PageTransition() {
           <div key={a.id} data-agent={a.id} className="absolute left-0 top-0 z-10 will-change-transform">
             <div data-press style={{ transformOrigin: "3px 3px" }}>
               <Pointer fill={a.fill} />
-              <span className={`absolute left-[20px] top-[23px] whitespace-nowrap rounded-full border-[1.5px] border-ink px-2.5 py-[3px] text-[12px] font-bold leading-none ${a.pill} ${a.text}`}>
+              <span className={`absolute right-[12px] top-[23px] whitespace-nowrap rounded-full border-[1.5px] border-ink px-2.5 py-[3px] text-[12px] font-bold leading-none ${a.pill} ${a.text}`}>
                 {a.name}
               </span>
             </div>

@@ -9,7 +9,7 @@
  *   the accent bubbles + typing dots (periwinkle / green / coral)
  *
  * Sits top-right on desktop (clear of the headline) and in a reserved band above the words on
- * phones. Same rules as HeroScene: three.js loads after idle, renders only while on screen and
+ * phones. Same rules as the old live hero scene: three.js loads after idle, renders only while on screen and
  * the tab is visible, one still frame for reduced motion, nothing if WebGL is unavailable.
  */
 import { useEffect, useRef } from "react";
@@ -318,13 +318,22 @@ export default function CtaScene({ tone = 0, className = "" }: { tone?: number; 
       };
     };
 
+    // three.js only downloads once the visitor scrolls within ~1.5 screens of this section,
+    // so the homepage's first load doesn't pay for it
     const kick = () => { if (!disposed) start(); };
     const idle = "requestIdleCallback" in window;
-    const id = idle ? window.requestIdleCallback(kick, { timeout: 2000 }) : window.setTimeout(kick, 400);
+    let id = 0;
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      id = idle ? window.requestIdleCallback(kick, { timeout: 600 }) : window.setTimeout(kick, 100);
+    }, { rootMargin: "150% 0px" });
+    near.observe(host.current!);
 
     return () => {
       disposed = true;
-      if (idle) window.cancelIdleCallback(id); else window.clearTimeout(id);
+      near.disconnect();
+      if (id) { if (idle) window.cancelIdleCallback(id); else window.clearTimeout(id); }
       cleanup();
     };
   }, []);

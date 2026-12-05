@@ -1,13 +1,13 @@
 "use client";
 /**
- * v2 hero (design/design-plan-v2.md §4). Onyx, with a rendered three.js "night inbox" behind
- * (components/home/HeroScene.tsx). Intro: a gold "PDN" cursor brings each line of the headline
+ * v2 hero (design/design-plan-v2.md §4). Onyx, with the rendered "night inbox" behind, as a
+ * looping video (components/home/HeroVideo.tsx). Intro: a gold "PDN" cursor brings each line of the headline
  * in, design-tool style (grab → selection box → drag into place → release), then glides to the
  * dock's "Book a free call" and bows out.
  */
 import { useEffect, useRef } from "react";
 import { gsap, registerGsap, prefersReducedMotion } from "@/components/motion/gsap";
-import HeroScene from "@/components/home/HeroScene";
+import HeroVideo from "@/components/home/HeroVideo";
 import { TRANSITION_END } from "@/components/motion/PageTransition";
 
 const SENTENCE = "You're busy with your clients. Who's answering the new ones?";
@@ -130,7 +130,7 @@ export default function Hero() {
       </noscript>
 
       {/* rendered background + a scrim that keeps the headline side calm and readable */}
-      <HeroScene className="absolute inset-0 -z-20" />
+      <HeroVideo className="absolute inset-0 -z-20" />
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(15,15,16,0.94)_0%,rgba(15,15,16,0.82)_45%,rgba(15,15,16,0)_76%)] max-sm:bg-[linear-gradient(180deg,rgba(15,15,16,0.2)_0%,rgba(15,15,16,0.85)_30%,rgba(15,15,16,0.85)_62%,rgba(15,15,16,0)_80%)]" aria-hidden />
 
       {/* where a message arrives and where it lands: small colour notes around the gold bubble */}
