@@ -6,6 +6,7 @@ import ChatDemo from "@/components/home/ChatDemo";
 import FaqIndex, { type QA } from "@/components/inner/FaqIndex";
 import ClosingCTA from "@/components/inner/ClosingCTA";
 import LiveClock from "@/components/inner/LiveClock";
+import MoonScene from "@/components/inner/three/MoonScene";
 import AssistantHero from "@/components/assistant/AssistantHero";
 import FeatureTabs from "@/components/assistant/FeatureTabs";
 import Channels from "@/components/assistant/Channels";
@@ -117,6 +118,8 @@ export default function AIAssistantsPage() {
                 Your time <LiveClock className="text-paper" /> · Answering
               </p>
             </div>
+            {/* 3D: the moon (click: day and night) */}
+            <MoonScene className="absolute right-0 top-[318px] z-10 h-[110px] w-[110px] sm:right-[2%] sm:top-[96px] sm:h-[220px] sm:w-[220px] lg:right-[4%] lg:top-[150px] lg:h-[340px] lg:w-[340px]" />
             <RevealText as="h1" id="assistants-title" immediate delay={0.1} className="t-hero balance mt-8 max-w-[15ch] lg:mt-10">
               Your business, answering customers in seconds. <span className="text-gold">Day and night.</span>
             </RevealText>

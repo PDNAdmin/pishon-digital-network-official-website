@@ -32,7 +32,7 @@ export default function ClosingCTA({
     <section className={`${bg} pt-24 lg:pt-36`}>
       <div className="container-pdn">
         <p className={`t-label ${muted}`}>{label}</p>
-        <RevealText as="h2" className="t-display balance mt-8 max-w-[14ch] [&_em]:not-italic [&_em]:underline [&_em]:decoration-gold [&_em]:decoration-[0.08em] [&_em]:underline-offset-[0.12em]">
+        <RevealText as="h2" className={`t-display balance mt-8 max-w-[14ch] [&_em]:not-italic [&_em]:underline [&_em]:decoration-[0.08em] [&_em]:underline-offset-[0.12em] ${tone === "gold" ? "[&_em]:decoration-ink" : "[&_em]:decoration-gold"}`}>
           {title}
         </RevealText>
         {note && <p className={`t-body-lg mt-8 max-w-[44ch] pretty ${muted}`}>{note}</p>}

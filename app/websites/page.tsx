@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import Dock from "@/components/layout/Dock";
 import FaqIndex, { type QA } from "@/components/inner/FaqIndex";
 import ClosingCTA from "@/components/inner/ClosingCTA";
+import CursorScene from "@/components/inner/three/CursorScene";
 import SiteMock, { BrowserFrame, PhoneFrame } from "@/components/websites/SiteMock";
 import FiveSeconds from "@/components/websites/FiveSeconds";
 import DecideTabs from "@/components/websites/DecideTabs";
@@ -121,6 +122,8 @@ export default function WebsitesPage() {
                   </PhoneFrame>
                 </div>
               </div>
+              {/* 3D: a cursor about to click the site (click it back) */}
+              <CursorScene className="absolute left-[2%] top-[38%] z-10 h-[150px] w-[150px] sm:left-[44%] sm:top-[26%] sm:h-[230px] sm:w-[230px] lg:h-[280px] lg:w-[280px]" />
               <p className="absolute -top-8 right-0 hidden font-mono text-[12px] uppercase tracking-[0.06em] text-grey-500 sm:block">
                 Example website · live on this page
               </p>

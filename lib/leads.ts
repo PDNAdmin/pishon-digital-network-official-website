@@ -20,8 +20,10 @@ export async function deliverLead(lead: Record<string, unknown>): Promise<Delive
   // backup copy, always
   console.log("[lead-backup]", JSON.stringify(record));
 
-  const url = process.env.LEADS_WEBHOOK_URL;
-  const secret = process.env.LEADS_WEBHOOK_SECRET;
+  // tolerate stray spaces or quotes pasted into the hosting dashboard
+  const env = (v?: string) => v?.trim().replace(/^["']|["']$/g, "").trim() || undefined;
+  const url = env(process.env.LEADS_WEBHOOK_URL);
+  const secret = env(process.env.LEADS_WEBHOOK_SECRET);
   if (!url || !secret) {
     if (process.env.NODE_ENV === "production") {
       console.error("[lead] LEADS_WEBHOOK_URL / LEADS_WEBHOOK_SECRET are not set: lead only in logs");

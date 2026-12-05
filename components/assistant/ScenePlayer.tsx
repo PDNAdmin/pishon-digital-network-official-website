@@ -58,10 +58,17 @@ export default function ScenePlayer({
     const p = ref.current;
     if (!p) return;
     const ended = () => onEnded?.();
-    const frame = (e: { detail: { frame: number } }) => onFrame?.(e.detail.frame);
+    // frame updates can arrive in bursts (and from a hidden duplicate player): report at most
+    // once per animation frame, so parent state updates never stack up into an update loop
+    let raf = 0, last = -1;
+    const frame = (e: { detail: { frame: number } }) => {
+      last = e.detail.frame;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; onFrame?.(last); });
+    };
     p.addEventListener("ended", ended);
     p.addEventListener("frameupdate", frame);
     return () => {
+      cancelAnimationFrame(raf);
       p.removeEventListener("ended", ended);
       p.removeEventListener("frameupdate", frame);
     };

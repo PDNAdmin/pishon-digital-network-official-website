@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
-import Industries from "@/components/home/Industries";
+import Dock from "@/components/layout/Dock";
 import SectionHeader from "@/components/ui/SectionHeader";
-import Button from "@/components/ui/Button";
-import RiverLine from "@/components/motion/RiverLine";
 import { FadeUp, RevealText } from "@/components/motion/Reveal";
 import { LogoMark } from "@/components/Logo";
 import PlainToggle from "@/components/about/PlainToggle";
-import ScrollStage from "@/components/motion/ScrollStage";
+import ClosingCTA from "@/components/inner/ClosingCTA";
+import MarkScene from "@/components/inner/three/MarkScene";
 
 export const metadata: Metadata = {
   title: "About",
@@ -32,95 +31,103 @@ const TEAM = [
   { name: "Team member name", role: "Co-founder · Role" },
 ];
 
+const GAPS = [
+  ["The message answered three hours late.", "They'd already booked someone else."],
+  ["The website that makes a great business look closed.", "They never called to find out."],
+  ["The call nobody picked up at 9pm.", "They didn't leave a voicemail."],
+];
+
+const INDUSTRIES = ["Real estate", "Clinics & healthcare", "Law firms", "Schools & training", "Finance & insurance", "Beauty & wellness", "Restaurants & events", "Car dealers & logistics"];
+
 export default function AboutPage() {
   return (
     <>
-      <Nav />
+      <Nav scrollAway dark />
       <main>
-        {/* Hero */}
-        <section className="pt-[104px] lg:pt-[136px]">
-          <div className="container-pdn">
-            <p className="t-label mb-6 text-grey-500 lg:mb-8">About</p>
-            <div className="grid grid-cols-12 items-end gap-x-6 gap-y-8">
-              <RevealText as="h1" immediate delay={0.1} className="t-hero balance col-span-12 lg:col-span-9">
-                We help good businesses stop losing customers in the gaps.
-              </RevealText>
-              <FadeUp className="col-span-12 lg:col-span-3" delay={0.4}>
-                <p className="t-body-lg pretty text-grey-700">
-                  Pishon Digital Network is a small team that builds websites and AI assistants for businesses that serve
-                  customers. You talk directly to the people doing the work.
-                </p>
-              </FadeUp>
-            </div>
-          </div>
-          <RiverLine variant="a" height={200} className="mt-10 lg:mt-14" />
-        </section>
-
-        {/* 01 Why we exist */}
-        <section className="section-pad pt-16 lg:pt-20">
-          <div className="container-pdn grid grid-cols-12 gap-x-6 gap-y-10">
-            <div className="col-span-12 lg:col-span-3">
-              <div className="dotted-rule mb-6" />
-              <p className="t-label text-grey-500">
-                <span className="mr-3">01</span>Why we exist
+        {/* hero: ink, the mark in gold */}
+        <section aria-labelledby="about-title" className="on-ink relative overflow-hidden bg-ink pb-16 pt-[120px] text-paper lg:pb-24 lg:pt-[150px]">
+          <div className="container-pdn grid grid-cols-12 items-center gap-x-6 gap-y-4">
+            <div className="col-span-12 lg:col-span-8">
+              <p className="t-label flex items-center gap-2.5 text-grey-300">
+                <span className="h-2 w-2 rounded-full bg-gold" aria-hidden />
+                About
               </p>
-            </div>
-            <div className="col-span-12 lg:col-span-8 lg:col-start-5">
-              <RevealText as="h2" className="t-h1 balance">
-                Most businesses don&apos;t have a marketing problem. They have a gap problem.
+              <RevealText as="h1" id="about-title" immediate delay={0.1} className="t-hero balance mt-7">
+                We help good businesses stop losing customers <span className="text-gold">in the gaps.</span>
               </RevealText>
-              <FadeUp stagger={0.08} className="t-body-lg mt-10 space-y-6 text-grey-700">
-                <p className="pretty">
-                  The message answered three hours late. The website that makes a great business look closed. The call nobody
-                  picked up at 9pm. Good businesses lose customers in those gaps every day, and most never find out.
-                </p>
-                <p className="pretty">
-                  We started PDN to close them. A website that earns trust in seconds, and an assistant that answers, books and
-                  follows up while you get on with the actual work.
+              <FadeUp delay={0.35}>
+                <p className="t-body-lg mt-8 max-w-[46ch] text-grey-300 pretty">
+                  Pishon Digital Network is a small team that builds websites and AI assistants for businesses that serve customers. You talk directly to the people doing the work.
                 </p>
               </FadeUp>
             </div>
+            {/* 3D: the mark (click to spin it) */}
+            <MarkScene className="col-span-12 h-[260px] sm:h-[320px] lg:col-span-4 lg:h-[420px]" />
           </div>
         </section>
 
-        {/* 02 The name */}
+        {/* 01 the gaps: each one closes as you read it */}
+        <section className="section-pad bg-paper">
+          <div className="container-pdn">
+            <SectionHeader index="01" label="Why we exist" title={<>Most businesses don&apos;t have a marketing problem. <em>They have a gap problem.</em></>} />
+            <FadeUp as="ol" stagger={0.12} className="mt-14 lg:mt-20">
+              {GAPS.map(([gap, cost], n) => (
+                <li key={gap} className="group grid gap-4 border-t-[3px] border-ink py-8 md:grid-cols-[1fr_9rem_1fr] md:items-center md:gap-8">
+                  <p className="t-h3 balance">{gap}</p>
+                  {/* the gap: a broken line that closes on hover */}
+                  <span aria-hidden className="relative hidden h-[6px] md:block">
+                    <span className="absolute inset-y-0 left-0 w-[38%] rounded-full bg-ink transition-[width] duration-500 ease-[var(--ease-out-expo)] group-hover:w-1/2" />
+                    <span className="absolute inset-y-0 right-0 w-[38%] rounded-full bg-ink transition-[width] duration-500 ease-[var(--ease-out-expo)] group-hover:w-1/2" />
+                    <span className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-gold transition-transform duration-500 group-hover:scale-100" />
+                  </span>
+                  <p className="t-body-lg text-grey-500 pretty md:text-right">
+                    <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink">Gap 0{n + 1} · </span>
+                    {cost}
+                  </p>
+                </li>
+              ))}
+            </FadeUp>
+            <p className="t-h2 mt-14 max-w-[30ch] balance lg:mt-20">
+              We started PDN to close them: a website that earns trust in seconds, and an assistant that answers, books and follows up while you get on with the actual work.
+            </p>
+          </div>
+        </section>
+
+        {/* 02 the name: gold, the river */}
         {/* TODO [CONFIRM WITH BOSS]: is this what the name means to the founders? */}
-        <ScrollStage className="on-ink overflow-hidden bg-ink text-paper">
-          <div className="container-pdn pt-28 lg:pt-40">
-            <div className="grid grid-cols-12 gap-x-6 gap-y-10">
-              <div className="col-span-12 lg:col-span-3">
-                <div className="dotted-rule mb-6 opacity-40" />
-                <p className="t-label text-paper/80">
-                  <span className="mr-3">02</span>The name
-                </p>
+        <section className="relative overflow-hidden bg-gold text-ink">
+          <div className="container-pdn section-pad">
+            <p className="t-label flex items-center gap-2.5">
+              <span className="h-2 w-2 rounded-full bg-ink" aria-hidden />
+              02 · The name
+            </p>
+            <p aria-hidden className="mt-8 select-none font-[family-name:var(--font-display)] text-[clamp(5rem,2rem+15vw,17rem)] font-semibold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:2px_var(--color-ink)]">
+              Pishon
+            </p>
+            <div className="mt-12 grid grid-cols-12 gap-x-6 gap-y-8 lg:mt-16">
+              <div className="col-span-12 flex items-center gap-4 lg:col-span-4">
+                <LogoMark className="h-12 w-12 text-ink" />
+                <span className="t-label">Genesis 2:11–12</span>
               </div>
-              <div className="col-span-12 lg:col-span-8 lg:col-start-5">
-                <div className="flex items-center gap-5">
-                  <LogoMark className="h-14 w-14 text-gold" />
-                  <span className="t-label text-paper/80">Pishon · Genesis 2:11–12</span>
-                </div>
-                <RevealText as="h2" className="t-h1 balance mt-10">
+              <div className="col-span-12 lg:col-span-8">
+                <RevealText as="h2" className="t-h1 balance">
                   Pishon is the river in Genesis that winds around a land of gold.
                 </RevealText>
-                <FadeUp className="t-body-lg mt-10 max-w-[44ch] text-paper/90 pretty">
-                  <p>
-                    That&apos;s the job we want to do for your business: keep customers flowing to you, steadily, without you
-                    having to chase every one. It&apos;s why a single gold line runs through this website.
-                  </p>
-                </FadeUp>
+                <p className="t-body-lg mt-8 max-w-[46ch] text-ink/85 pretty">
+                  That&apos;s the job we want to do for your business: keep customers flowing to you, steadily, without you having to chase every one. It&apos;s why a single gold line runs through this website.
+                </p>
               </div>
             </div>
           </div>
-          <RiverLine variant="b" dark height={240} className="mt-16 mb-10 lg:mt-24" />
-        </ScrollStage>
+        </section>
 
         {/* 03 How we talk */}
-        <section className="section-pad">
+        <section className="section-pad bg-paper">
           <div className="container-pdn">
             <SectionHeader
               index="03"
               label="How we talk"
-              title="No jargon. If you can't understand us, that's our fault."
+              title={<>No jargon. <em>If you can&apos;t understand us, that&apos;s our fault.</em></>}
               aside="You shouldn't need a dictionary to buy a website. Flip the switch and see the difference."
             />
             <div className="mt-16 lg:mt-20">
@@ -129,41 +136,45 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 04 What we promise */}
-        <section className="section-pad pt-0 lg:pt-0">
+        {/* 04 promises, written like an agreement */}
+        <section className="on-ink section-pad bg-ink text-paper">
           <div className="container-pdn">
-            <SectionHeader index="04" label="What we promise" title="Five things you can hold us to." />
-            <FadeUp as="ol" stagger={0.07} className="mt-16 grid gap-4 md:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-5">
-              {PROMISES.map((p, i) => (
-                <li
-                  data-tilt
-                  key={p.t}
-                  className={`group flex flex-col justify-between gap-12 rounded-[var(--radius-card)] p-8 transition-colors duration-300 ${i === 0 ? "on-ink bg-ink text-paper lg:row-span-2" : "border border-ink bg-white hover:border-ink"}`}
-                >
-                  <span className={`t-label ${i === 0 ? "text-paper/80" : "text-grey-500"}`}>{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <p className={`balance ${i === 0 ? "t-h1" : "t-h3"}`}>{p.t}</p>
-                    <p className={`mt-4 pretty ${i === 0 ? "t-body-lg text-paper/90" : "text-grey-700"}`}>{p.b}</p>
-                  </div>
-                </li>
-              ))}
-            </FadeUp>
+            <SectionHeader dark index="04" label="What we promise" title={<>Five things <em>you can hold us to.</em></>} />
+            <div className="mt-14 rounded-[28px] border border-paper/20 p-6 sm:p-10 lg:mt-20 lg:p-14">
+              <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-grey-300">Our agreement with you</p>
+              <FadeUp as="ol" stagger={0.08} className="mt-8">
+                {PROMISES.map((p, i) => (
+                  <li key={p.t} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-paper/15 py-7 lg:grid-cols-[5rem_1fr_1fr] lg:gap-8">
+                    <span className="font-[family-name:var(--font-display)] text-[34px] font-semibold leading-none text-gold">{i + 1}.</span>
+                    <p className="t-h3 balance">{p.t}</p>
+                    <p className="col-start-2 text-grey-300 pretty lg:col-start-3">{p.b}</p>
+                  </li>
+                ))}
+              </FadeUp>
+              <div className="mt-6 flex flex-wrap items-end justify-between gap-6 border-t border-paper/15 pt-8">
+                <div>
+                  <p className="font-[family-name:var(--font-display)] text-[32px] italic leading-none text-gold">PDN</p>
+                  <p className="mt-2 w-56 border-t border-paper/40 pt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-grey-300">Signed, the team</p>
+                </div>
+                <p className="max-w-[30ch] text-sm text-grey-300">If we ever break one of these, tell us. We&apos;ll put it right.</p>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* 05 The team */}
-        <section className="section-pad pt-0 lg:pt-0">
+        <section className="section-pad bg-paper">
           <div className="container-pdn">
             <SectionHeader
               index="05"
               label="Who you'll talk to"
-              title="The people on the call are the people building it."
+              title={<>The people on the call <em>are the people building it.</em></>}
               aside="No account managers passing messages along. When you have a question, you ask the person who can answer it."
             />
             <FadeUp stagger={0.1} className="mt-16 grid gap-5 sm:grid-cols-2 lg:mt-20 lg:w-2/3">
               {TEAM.map((m, i) => (
                 <figure key={i}>
-                  <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[var(--radius-card)] bg-grey-200">
+                  <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[24px] border-2 border-dashed border-ink/25 bg-grey-200/40">
                     <LogoMark className="h-16 w-16 text-grey-500" />
                     <span className="t-label absolute right-4 top-4 rounded-full border border-grey-500 px-2 py-1 text-[10px] text-grey-500">Placeholder</span>
                     <span className="absolute bottom-4 left-4 text-sm text-grey-500">Real photo goes here</span>
@@ -175,38 +186,32 @@ export default function AboutPage() {
                 </figure>
               ))}
             </FadeUp>
-          </div>
-        </section>
 
-        {/* 06 Who we work with */}
-        <section className="pb-24 lg:pb-32">
-          <div className="container-pdn">
-            <div className="dotted-rule mb-6" />
-            <p className="t-label mb-10 text-grey-500">
-              <span className="mr-3">06</span>Who we work with
-            </p>
-            <RevealText as="h2" className="t-h1 balance max-w-[22ch]">
-              Any business that serves customers, from the corner salon to the law firm.
-            </RevealText>
-          </div>
-          <Industries />
-        </section>
-
-        {/* Final CTA */}
-        <ScrollStage className="on-ink bg-ink text-paper">
-          <div className="container-pdn py-32 lg:py-44">
-            <p className="t-label text-paper/80">Say hello</p>
-            <RevealText as="h2" className="t-display balance mt-8 max-w-[16ch]">
-              Let&apos;s talk about your business.
-            </RevealText>
-            <div className="mt-12 flex flex-wrap items-center gap-6">
-              <Button href="/contact">Book a free call</Button>
-              <p className="text-sm text-paper/80">Free, 20 minutes, with the people who&apos;d build it.</p>
+            {/* 06 who we work with: the words are the list */}
+            <div className="mt-28 border-t-[3px] border-ink pt-10 lg:mt-36">
+              <p className="t-label flex items-center gap-2.5 text-grey-500">
+                <span className="h-2 w-2 rounded-full bg-ink" aria-hidden />
+                06 · Who we work with
+              </p>
+              <p className="t-h2 mt-6 max-w-[26ch] balance">Any business that serves customers, from the corner salon to the law firm.</p>
+              <ul className="mt-10 flex flex-wrap gap-x-3 gap-y-3">
+                {INDUSTRIES.map((x) => (
+                  <li
+                    key={x}
+                    className="rounded-full border-2 border-ink px-5 py-2.5 font-[family-name:var(--font-display)] text-[clamp(1.1rem,0.9rem+0.8vw,1.6rem)] font-semibold tracking-[-0.02em] transition-colors duration-200 hover:bg-ink hover:text-gold"
+                  >
+                    {x}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </ScrollStage>
+        </section>
+
+        <ClosingCTA tone="gold" label="Say hello" title={<>Let&apos;s talk about <em>your business.</em></>} note="Free, 20 minutes, with the people who'd build it." href="/contact" cta="Book a free call" />
       </main>
       <Footer showCta={false} />
+      <Dock />
     </>
   );
 }
