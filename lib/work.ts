@@ -14,7 +14,7 @@ export type Service = "website" | "assistant";
 
 /** The client's logo, shown in white over the cover photo. */
 export type CaseLogo = {
-  mark?: string; // image in /public (any colour: it's turned white), or "precious" for the drawn mark
+  mark?: string; // image in /public (any colour: it's turned white)
   markMax?: number; // px cap for small source files, so they never look blurry
   aspect?: number; // width / height, for wide logos (default 1)
   word?: string; // wordmark text
@@ -386,60 +386,6 @@ export const CASES: CaseStudy[] = [
       "Privacy, terms and a risk disclaimer",
     ],
     liveUrl: "https://www.eliteayomide.com/",
-  },
-  {
-    slug: "precious-birthday-review",
-    client: "Precious",
-    industry: "Events",
-    services: ["website"],
-    cover: "/images/work/precious-birthday-review/cover.webp",
-    coverPosition: "50% 30%",
-    coverAlt: "A smiling Nigerian woman celebrating her birthday with a cake",
-    logo: { mark: "precious", word: "Precious", sub: "Birthday review", style: "display" },
-    headline: "A personal birthday page where friends leave a review, signed or anonymous, and every message lands in one place.",
-    summary:
-      "For her birthday, Precious invited the people close to her to review her (“be honest. be kind. be funny.”) and read every answer on camera. The page says why: “to build deeper relationships, and to help her become a better friend, sister, partner and person to you.”",
-    audience: "Her friends and family",
-    pages: "One invitation page, then an 18-question review",
-    screens: shots("precious-birthday-review"),
-    tour: [
-      {
-        title: "The invitation",
-        body: "Her name on coloured letter tiles, cut-out photos and stickers (“the main character”, “boss mode”, “10/10”) that visitors can drag around, and a ticker along the bottom. It says the review takes about 3 minutes and can be anonymous.",
-      },
-      {
-        title: "The review",
-        body: "Eighteen questions, one per screen, starting with “First things first: who’s writing?” and a switch to stay anonymous. Press Enter to move on.",
-        shot: shot("precious-birthday-review", 1),
-        alt: "The first question of the birthday review",
-      },
-      {
-        title: "Where the answers go",
-        body: "Every response is collected in a Google Sheet, with a private dashboard and a recap of the birthday.",
-      },
-    ],
-    actions: ["Start the review", "Stay anonymous if they like", "Drag the stickers around"],
-    design: {
-      colors: [
-        { hex: "#FFD43B", name: "Yellow" },
-        { hex: "#FF6FB5", name: "Pink" },
-        { hex: "#5AA9FF", name: "Blue" },
-        { hex: "#35D49C", name: "Mint" },
-        { hex: "#FF8A3D", name: "Orange" },
-        { hex: "#B8A1FF", name: "Lilac" },
-        { hex: "#1B1B1F", name: "Ink" },
-      ],
-      fonts: [{ name: "Bricolage Grotesque", use: "Headings and body text, with handwritten notes" }],
-      notes: ["A scrapbook look: polaroids, tape, stickers and thick outlines", "Each letter of her name on its own coloured tile", "Playful on purpose, so people answer honestly"],
-    },
-    built: [
-      "A personalised birthday invitation page",
-      "An 18-question review with an anonymous mode",
-      "Draggable stickers, just for fun",
-      "Responses collected straight into Google Sheets",
-      "A private dashboard and birthday recap",
-    ],
-    liveUrl: "https://precious.curo.events",
   },
   {
     slug: "adesuwa-isenere",

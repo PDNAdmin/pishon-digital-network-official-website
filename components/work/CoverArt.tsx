@@ -17,16 +17,6 @@ const SCALE: Record<Size, { mark: number; word: string; sub: string; gap: string
   lg: { mark: 64, word: "text-[clamp(1.3rem,0.9rem+1.6vw,2.4rem)]", sub: "text-[10px] sm:text-[11px]", gap: "gap-3 sm:gap-4" },
 };
 
-/** The little tilted "P" from the Precious birthday page, drawn in white. */
-function PreciousMark({ size }: { size: number }) {
-  return (
-    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden>
-      <rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#fff" strokeWidth="4" transform="rotate(-8 32 32)" />
-      <text x="32" y="45" fontFamily="Arial Black, Arial, sans-serif" fontSize="34" fontWeight="900" textAnchor="middle" fill="#fff">P</text>
-    </svg>
-  );
-}
-
 export default function CoverArt({
   c,
   size = "md",
@@ -76,9 +66,7 @@ export default function CoverArt({
             : "inset-0 flex-col items-center justify-center px-4 text-center"
         }`}
       >
-        {logo.mark === "precious" ? (
-          <PreciousMark size={mark} />
-        ) : logo.mark ? (
+        {logo.mark ? (
           // any-colour logo turned white
           <Image src={logo.mark} alt="" width={Math.round(mark * (logo.aspect ?? 1))} height={mark} className="h-auto w-auto object-contain [filter:brightness(0)_invert(1)]" style={{ maxWidth: Math.round(mark * (logo.aspect ?? 1)), maxHeight: mark, width: "100%" }} />
         ) : null}
