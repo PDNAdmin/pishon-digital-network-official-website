@@ -9,8 +9,8 @@
  * - `syncUrl` (/work page) reads and writes ?industry= and ?service= so filtered views can be shared.
  * Used on the homepage (Our work) and on /work. Data: lib/work.ts.
  */
-import Image from "next/image";
 import Link from "next/link";
+import CoverArt from "@/components/work/CoverArt";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CASES, SERVICE_LABEL, groupByIndustry, type CaseStudy, type Service } from "@/lib/work";
 import { ScrollTrigger } from "@/components/motion/gsap";
@@ -31,7 +31,7 @@ function Row({ c, i }: { c: CaseStudy; i: number }) {
         className="group grid grid-cols-[96px_1fr] items-center gap-x-4 gap-y-3 rounded-[24px] border-2 border-ink bg-paper p-2.5 pr-4 text-ink transition-colors duration-300 hover:bg-ink hover:text-paper focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold sm:grid-cols-[150px_1fr_auto] sm:gap-x-6 sm:p-2.5 sm:pr-5 lg:grid-cols-[176px_1fr_auto]"
       >
         <span className="relative aspect-[16/10] overflow-hidden rounded-[16px] border-2 border-ink bg-grey-200">
-          <Image src={c.cover} alt={c.coverAlt} fill sizes="(min-width:1024px) 176px, (min-width:640px) 150px, 96px" className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.06]" />
+          <CoverArt c={c} size="sm" sizes="(min-width:1024px) 176px, (min-width:640px) 150px, 96px" photoClassName="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.06]" />
         </span>
 
         <span className="min-w-0">
@@ -40,8 +40,9 @@ function Row({ c, i }: { c: CaseStudy; i: number }) {
             {c.placeholder && (
               <span className="t-label rounded-full border-2 border-ink bg-coral px-2 py-0.5 text-[10px] text-ink">Sample</span>
             )}
+            {c.concept && <span className="t-label rounded-full border-2 border-ink px-2 py-0.5 text-[10px]">Concept</span>}
           </span>
-          <span className="mt-0.5 block text-[14px] text-grey-500 transition-colors group-hover:text-grey-300">{c.place}</span>
+          {c.place && <span className="mt-0.5 block text-[14px] text-grey-500 transition-colors group-hover:text-grey-300">{c.place}</span>}
           <span className="mt-1.5 hidden max-w-[58ch] text-[15px] leading-snug text-ink/80 transition-colors group-hover:text-paper/85 sm:block">{c.headline}</span>
         </span>
 
@@ -77,8 +78,9 @@ function LedgerRow({ c, n, i }: { c: CaseStudy; n: number; i: number }) {
           <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="font-[family-name:var(--font-display)] text-[clamp(1.35rem,1.1rem+1vw,2.1rem)] font-semibold leading-[1.05] tracking-[-0.035em]">{c.client}</span>
             {c.placeholder && <span className="rounded-full border border-current px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] opacity-70">Sample</span>}
+            {c.concept && <span className="rounded-full border border-current px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] opacity-70">Concept</span>}
           </span>
-          <span className="mt-1 block text-[14px] text-grey-500 transition-colors group-hover:text-grey-300">{c.place}</span>
+          {c.place && <span className="mt-1 block text-[14px] text-grey-500 transition-colors group-hover:text-grey-300">{c.place}</span>}
         </span>
         <span className="col-span-3 col-start-2 row-start-2 text-[15px] leading-snug text-ink/80 transition-colors group-hover:text-paper/85 md:col-span-1 md:col-start-auto md:row-start-auto md:text-[16px]">
           {c.headline}
@@ -96,7 +98,7 @@ function LedgerRow({ c, n, i }: { c: CaseStudy; n: number; i: number }) {
           aria-hidden
           className="pointer-events-none absolute right-20 top-1/2 z-10 hidden aspect-[4/3] w-[220px] -translate-y-1/2 scale-90 overflow-hidden rounded-[16px] opacity-0 shadow-[0_24px_60px_rgba(15,15,16,0.35)] transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)] group-hover:scale-100 group-hover:opacity-100 lg:block"
         >
-          <Image src={c.cover} alt="" fill sizes="220px" className="object-cover" />
+          <CoverArt c={c} size="md" sizes="220px" />
         </span>
       </Link>
     </li>

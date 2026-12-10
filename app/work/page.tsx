@@ -60,7 +60,7 @@ export default function WorkPage() {
               {[
                 [String(CASES.length).padStart(2, "0"), "Projects"],
                 [String(industries).padStart(2, "0"), "Industries"],
-                ["02", "Services"],
+                [String(new Set(CASES.flatMap((c) => c.services)).size).padStart(2, "0"), "Services"],
               ].map(([v, k], n) => (
                 <div key={k} className={`py-5 lg:py-7 ${n ? "border-l-[3px] border-ink pl-4 lg:pl-8" : ""}`}>
                   <dd className="font-[family-name:var(--font-display)] text-[clamp(2.4rem,1.6rem+3vw,5rem)] font-semibold leading-[0.85] tracking-[-0.05em] tabular-nums">{v}</dd>
