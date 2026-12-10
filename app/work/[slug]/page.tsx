@@ -9,7 +9,7 @@ import ClosingCTA from "@/components/inner/ClosingCTA";
 import CoverArt from "@/components/work/CoverArt";
 import CaseMotion from "@/components/work/CaseMotion";
 import JourneyMap from "@/components/work/JourneyMap";
-import StampScene from "@/components/inner/three/StampScene";
+import PagesScene from "@/components/inner/three/PagesScene";
 import BeforeAfter from "@/components/home/BeforeAfter";
 import { FadeUp, RevealText } from "@/components/motion/Reveal";
 import { CASES, SERVICE_LABEL, caseBySlug } from "@/lib/work";
@@ -82,7 +82,7 @@ export default async function CasePage({ params }: Params) {
                   {c.headline}
                 </RevealText>
               </div>
-              <StampScene className="col-span-12 h-[220px] sm:h-[260px] lg:col-span-4 lg:h-[340px]" />
+              <PagesScene className="col-span-12 h-[220px] sm:h-[260px] lg:col-span-4 lg:h-[340px]" />
             </div>
 
             <dl className="mt-8 grid font-mono text-[14px] sm:grid-cols-2 lg:grid-cols-4">
