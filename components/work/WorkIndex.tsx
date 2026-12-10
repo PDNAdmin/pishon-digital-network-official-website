@@ -15,7 +15,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CASES, SERVICE_LABEL, groupByIndustry, type CaseStudy, type Service } from "@/lib/work";
 import { ScrollTrigger } from "@/components/motion/gsap";
 
-const SERVICE_TONE: Record<Service, string> = { website: "bg-peri", assistant: "bg-green" };
+const SERVICE_TONE: Record<Service, string> = { website: "bg-ink text-gold group-hover:bg-gold group-hover:text-ink", assistant: "bg-gold text-ink" };
 const SERVICES: { key: "all" | Service; label: string }[] = [
   { key: "all", label: "Everything" },
   { key: "website", label: "Websites" },
@@ -28,9 +28,9 @@ function Row({ c, i }: { c: CaseStudy; i: number }) {
       <Link
         href={`/work/${c.slug}`}
         data-cursor="View"
-        className="group grid grid-cols-[96px_1fr] items-center gap-x-4 gap-y-3 rounded-[24px] border-2 border-ink bg-paper p-2.5 pr-4 text-ink transition-colors duration-300 hover:bg-ink hover:text-paper focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold sm:grid-cols-[150px_1fr_auto] sm:gap-x-6 sm:p-2.5 sm:pr-5 lg:grid-cols-[176px_1fr_auto]"
+        className="group grid grid-cols-[96px_1fr] items-center gap-x-4 gap-y-3 rounded-[24px] bg-ink/[0.05] p-2.5 pr-4 text-ink transition-colors duration-300 hover:bg-ink hover:text-paper focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold sm:grid-cols-[150px_1fr_auto] sm:gap-x-6 sm:p-2.5 sm:pr-5 lg:grid-cols-[176px_1fr_auto]"
       >
-        <span className="relative aspect-[16/10] overflow-hidden rounded-[16px] border-2 border-ink bg-grey-200">
+        <span className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-grey-200">
           <CoverArt c={c} size="sm" sizes="(min-width:1024px) 176px, (min-width:640px) 150px, 96px" photoClassName="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.06]" />
         </span>
 
@@ -38,9 +38,8 @@ function Row({ c, i }: { c: CaseStudy; i: number }) {
           <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="font-[family-name:var(--font-display)] text-[clamp(1.15rem,1rem+0.6vw,1.6rem)] font-semibold leading-tight tracking-[-0.03em]">{c.client}</span>
             {c.placeholder && (
-              <span className="t-label rounded-full border-2 border-ink bg-coral px-2 py-0.5 text-[10px] text-ink">Sample</span>
+              <span className="t-label rounded-full bg-ink px-2 py-0.5 text-[10px] text-gold">Sample</span>
             )}
-            {c.concept && <span className="t-label rounded-full border-2 border-ink px-2 py-0.5 text-[10px]">Concept</span>}
           </span>
           {c.place && <span className="mt-0.5 block text-[14px] text-grey-500 transition-colors group-hover:text-grey-300">{c.place}</span>}
           <span className="mt-1.5 hidden max-w-[58ch] text-[15px] leading-snug text-ink/80 transition-colors group-hover:text-paper/85 sm:block">{c.headline}</span>
@@ -49,7 +48,7 @@ function Row({ c, i }: { c: CaseStudy; i: number }) {
         <span className="col-span-2 flex items-center justify-between gap-3 sm:col-span-1 sm:justify-end">
           <span className="flex flex-wrap gap-1.5">
             {c.services.map((s) => (
-              <span key={s} className={`rounded-full border-2 border-ink px-2.5 py-1 text-[12px] font-bold text-ink ${SERVICE_TONE[s]}`}>
+              <span key={s} className={`rounded-full px-2.5 py-1 text-[12px] font-bold ${SERVICE_TONE[s]}`}>
                 {SERVICE_LABEL[s]}
               </span>
             ))}
@@ -78,7 +77,6 @@ function LedgerRow({ c, n, i }: { c: CaseStudy; n: number; i: number }) {
           <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="font-[family-name:var(--font-display)] text-[clamp(1.35rem,1.1rem+1vw,2.1rem)] font-semibold leading-[1.05] tracking-[-0.035em]">{c.client}</span>
             {c.placeholder && <span className="rounded-full border border-current px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] opacity-70">Sample</span>}
-            {c.concept && <span className="rounded-full border border-current px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] opacity-70">Concept</span>}
           </span>
           {c.place && <span className="mt-1 block text-[14px] text-grey-500 transition-colors group-hover:text-grey-300">{c.place}</span>}
         </span>
@@ -169,8 +167,8 @@ export default function WorkIndex({
                 className={
                   ledger
                     ? `relative flex h-11 shrink-0 items-start gap-1 px-1 text-[17px] font-semibold transition-colors disabled:opacity-35 ${on ? "text-ink" : "text-grey-500 hover:text-ink"}`
-                    : `flex h-11 shrink-0 items-center gap-2 rounded-full border-2 border-ink pl-4 pr-2 text-[14px] font-bold transition-[background-color,color,scale] duration-200 active:scale-95 disabled:opacity-35 ${
-                        on ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-gold"
+                    : `flex h-11 shrink-0 items-center gap-2 rounded-full pl-4 pr-2 text-[14px] font-bold transition-[background-color,color,scale] duration-200 active:scale-95 disabled:opacity-35 ${
+                        on ? "bg-ink text-paper" : "bg-ink/[0.06] text-ink hover:bg-gold"
                       }`
                 }
               >
@@ -188,7 +186,7 @@ export default function WorkIndex({
           })}
         </div>
 
-        <div role="radiogroup" aria-label="Filter by service" className="flex w-fit shrink-0 rounded-full border-2 border-ink p-1">
+        <div role="radiogroup" aria-label="Filter by service" className="flex w-fit shrink-0 rounded-full bg-ink/[0.06] p-1">
           {SERVICES.map((s) => {
             const on = svc === s.key;
             return (
@@ -210,7 +208,7 @@ export default function WorkIndex({
       {/* groups */}
       <div key={`${ind}-${svc}`} className={`mt-10 flex flex-col lg:mt-12 ${ledger ? "gap-14 lg:gap-20" : "gap-10 lg:gap-12"}`}>
         {shown.length === 0 && (
-          <p className="rounded-[24px] border-2 border-dashed border-ink/30 p-10 text-center text-grey-500">
+          <p className="rounded-[24px] bg-ink/[0.05] p-10 text-center text-grey-500">
             No projects in this view yet.{" "}
             <button type="button" className="font-bold text-ink underline underline-offset-4" onClick={() => { setInd("all"); setSvc("all"); }}>
               Show everything
@@ -220,7 +218,7 @@ export default function WorkIndex({
         {ledger &&
           shown.map((g, gi) => (
             <section key={g.key} data-work-group aria-labelledby={`ind-${g.key}`}>
-              <div className="flex items-end justify-between gap-4 border-b-[3px] border-ink pb-3">
+              <div className="flex items-end justify-between gap-4 border-b border-ink/25 pb-3">
                 <h3 id={`ind-${g.key}`} className="font-[family-name:var(--font-display)] text-[clamp(2rem,1.4rem+2.4vw,3.75rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
                   {g.industry}
                 </h3>
@@ -239,7 +237,7 @@ export default function WorkIndex({
           const items = limitPerGroup ? g.items.slice(0, limitPerGroup) : g.items;
           const more = g.items.length - items.length;
           return (
-            <section key={g.key} data-work-group aria-labelledby={`ind-${g.key}`} className="grid gap-5 border-t-2 border-ink pt-5 lg:grid-cols-12 lg:gap-8 lg:pt-7">
+            <section key={g.key} data-work-group aria-labelledby={`ind-${g.key}`} className="grid gap-5 border-t border-ink/20 pt-5 lg:grid-cols-12 lg:gap-8 lg:pt-7">
               <div className="lg:col-span-3">
                 <div className="flex items-baseline justify-between gap-4 lg:sticky lg:top-28 lg:block">
                   <h3 id={`ind-${g.key}`} className="font-[family-name:var(--font-display)] text-[clamp(1.6rem,1.2rem+1.3vw,2.5rem)] font-semibold leading-[1] tracking-[-0.04em]">

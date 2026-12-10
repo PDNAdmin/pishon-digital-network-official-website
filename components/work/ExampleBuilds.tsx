@@ -10,30 +10,30 @@ import { BOOKS } from "@/remotion/scripts";
 export default function ExampleBuilds() {
   return (
     <FadeUp stagger={0.1} className="grid gap-5 lg:grid-cols-2">
-      <Link href="/websites#how-it-works" data-cursor="Try it" data-tilt className="group flex flex-col overflow-hidden rounded-[32px] border-[3px] border-ink bg-paper transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_var(--color-ink)]">
-        <div className="relative bg-gold p-5 pt-14 sm:p-8 sm:pt-16">
+      <Link href="/websites#how-it-works" data-cursor="Try it" data-tilt className="group flex flex-col overflow-hidden rounded-[28px] bg-gold text-ink transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1">
+        <div className="relative p-5 pt-14 sm:p-8 sm:pt-16">
           <span className="t-label absolute left-5 top-4 z-10 rounded-full bg-ink px-3 py-1.5 text-gold sm:left-8">Live example</span>
           <BrowserFrame>
             <SiteMock device="desktop" autoTour />
           </BrowserFrame>
         </div>
-        <div className="mt-auto flex items-end justify-between gap-6 border-t-[3px] border-ink p-6 sm:p-8">
+        <div className="mt-auto flex items-end justify-between gap-6 p-6 sm:p-8">
           <div>
-            <p className="t-label inline-flex items-center gap-2 text-grey-500"><span className="h-2 w-2 rounded-full bg-ink" aria-hidden />Example website · not a client</p>
+            <p className="t-label inline-flex items-center gap-2 text-ink/70"><span className="h-2 w-2 rounded-full bg-ink" aria-hidden />Example website · not a client</p>
             <p className="t-h3 mt-3">A dental clinic in Lekki</p>
-            <p className="mt-2 max-w-[42ch] text-grey-700 pretty">Prices up front, one tap to book, and an owner who can change it all from their phone.</p>
+            <p className="mt-2 max-w-[42ch] text-ink/80 pretty">Prices up front, one tap to book, and an owner who can change it all from their phone.</p>
           </div>
           <Arrow />
         </div>
       </Link>
 
-      <Link href="/ai-assistants#how-it-works" data-cursor="Watch" data-tilt className="on-ink group flex flex-col overflow-hidden rounded-[32px] border-[3px] border-ink bg-ink text-paper transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_var(--color-paper)]">
+      <Link href="/ai-assistants#how-it-works" data-cursor="Watch" data-tilt className="on-ink group flex flex-col overflow-hidden rounded-[28px] bg-ink text-paper transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1">
         <div className="w-full bg-grey-900 p-5 sm:p-8">
-          <div className="mx-auto max-w-[460px] overflow-hidden rounded-[24px] border-[3px] border-ink">
+          <div className="mx-auto max-w-[460px] overflow-hidden rounded-[24px]">
           <ScenePlayer component={PhoneScene} inputProps={{ ...BOOKS }} duration={phoneSceneDuration(BOOKS.steps)} width={1080} height={1080} loop ariaLabel="Example AI assistant: a customer asks about a 3-bedroom in Lekki at night and books a viewing." />
           </div>
         </div>
-        <div className="mt-auto flex items-end justify-between gap-6 border-t-[3px] border-ink p-6 sm:p-8">
+        <div className="mt-auto flex items-end justify-between gap-6 p-6 sm:p-8">
           <div>
             <p className="t-label inline-flex items-center gap-2 text-grey-300"><span className="h-2 w-2 rounded-full bg-gold" aria-hidden />Example AI assistant · not a client</p>
             <p className="t-h3 mt-3">A real estate agency at 11:43 PM</p>

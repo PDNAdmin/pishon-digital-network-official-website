@@ -7,7 +7,7 @@ import { FadeUp, RevealText } from "@/components/motion/Reveal";
 import ClosingCTA from "@/components/inner/ClosingCTA";
 import DeckScene from "@/components/inner/three/DeckScene";
 import { CASES } from "@/lib/work";
-import WorkIndex from "@/components/work/WorkIndex";
+import WorkShowcase from "@/components/work/WorkShowcase";
 import Stories from "@/components/work/Stories";
 import ExampleBuilds from "@/components/work/ExampleBuilds";
 
@@ -39,7 +39,7 @@ export default function WorkPage() {
             <div className="mt-7 grid grid-cols-12 items-center gap-x-6 gap-y-6">
               <div className="col-span-12 lg:col-span-7">
                 <RevealText as="h1" id="work-title" immediate delay={0.1} className="t-hero balance">
-                  Judged by one thing: <span className="rounded-[18px] bg-ink px-3 text-gold [box-decoration-break:clone]">did it bring in more customers?</span>
+                  Judged by one thing: did it bring in more customers?
                 </RevealText>
                 <FadeUp delay={0.35}>
                   <p className="t-body-lg mt-8 max-w-[46ch] text-ink/85 pretty">
@@ -56,13 +56,13 @@ export default function WorkPage() {
             </div>
 
             {/* scoreboard */}
-            <dl className="mt-10 grid grid-cols-3 border-y-[3px] border-ink lg:mt-12">
+            <dl className="mt-10 grid grid-cols-3 border-t border-ink/25 lg:mt-12">
               {[
                 [String(CASES.length).padStart(2, "0"), "Projects"],
                 [String(industries).padStart(2, "0"), "Industries"],
                 [String(new Set(CASES.flatMap((c) => c.services)).size).padStart(2, "0"), "Services"],
               ].map(([v, k], n) => (
-                <div key={k} className={`py-5 lg:py-7 ${n ? "border-l-[3px] border-ink pl-4 lg:pl-8" : ""}`}>
+                <div key={k} className={`py-5 lg:py-7 ${n ? "border-l border-ink/25 pl-4 lg:pl-8" : ""}`}>
                   <dd className="font-[family-name:var(--font-display)] text-[clamp(2.4rem,1.6rem+3vw,5rem)] font-semibold leading-[0.85] tracking-[-0.05em] tabular-nums">{v}</dd>
                   <dt className="t-label mt-2">{k}</dt>
                 </div>
@@ -71,15 +71,9 @@ export default function WorkPage() {
           </div>
         </section>
 
-        {/* 01 the ledger */}
-        <section id="projects" className="scroll-mt-16 bg-paper py-20 lg:py-28">
-          <div className="container-pdn">
-            <p className="t-label mb-10 flex items-center gap-2.5 text-grey-500 lg:mb-12">
-              <span className="h-2 w-2 rounded-full bg-ink" aria-hidden />
-              01 · Every project, by industry
-            </p>
-            <WorkIndex syncUrl variant="ledger" />
-          </div>
+        {/* 01 every project, one solid band each */}
+        <section id="projects" aria-label="Our projects" className="scroll-mt-16">
+          <WorkShowcase />
         </section>
 
         {/* 02 Client stories */}
