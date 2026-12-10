@@ -8,6 +8,7 @@ import ClosingCTA from "@/components/inner/ClosingCTA";
 import DeckScene from "@/components/inner/three/DeckScene";
 import { CASES } from "@/lib/work";
 import WorkShowcase from "@/components/work/WorkShowcase";
+import CountUp from "@/components/work/CountUp";
 import Stories from "@/components/work/Stories";
 import ExampleBuilds from "@/components/work/ExampleBuilds";
 
@@ -58,12 +59,12 @@ export default function WorkPage() {
             {/* scoreboard */}
             <dl className="mt-10 grid grid-cols-3 border-t border-ink/25 lg:mt-12">
               {[
-                [String(CASES.length).padStart(2, "0"), "Projects"],
-                [String(industries).padStart(2, "0"), "Industries"],
-                [String(new Set(CASES.flatMap((c) => c.services)).size).padStart(2, "0"), "Services"],
+                [CASES.length, "Projects"],
+                [industries, "Industries"],
+                [new Set(CASES.flatMap((c) => c.services)).size, "Services"],
               ].map(([v, k], n) => (
                 <div key={k} className={`py-5 lg:py-7 ${n ? "border-l border-ink/25 pl-4 lg:pl-8" : ""}`}>
-                  <dd className="font-[family-name:var(--font-display)] text-[clamp(2.4rem,1.6rem+3vw,5rem)] font-semibold leading-[0.85] tracking-[-0.05em] tabular-nums">{v}</dd>
+                  <dd className="font-[family-name:var(--font-display)] text-[clamp(2.4rem,1.6rem+3vw,5rem)] font-semibold leading-[0.85] tracking-[-0.05em] tabular-nums"><CountUp value={v as number} delay={0.4 + n * 0.12} /></dd>
                   <dt className="t-label mt-2">{k}</dt>
                 </div>
               ))}

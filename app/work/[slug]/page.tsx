@@ -7,6 +7,8 @@ import Footer from "@/components/layout/Footer";
 import Dock from "@/components/layout/Dock";
 import ClosingCTA from "@/components/inner/ClosingCTA";
 import CoverArt from "@/components/work/CoverArt";
+import CaseMotion from "@/components/work/CaseMotion";
+import JourneyMap from "@/components/work/JourneyMap";
 import StampScene from "@/components/inner/three/StampScene";
 import BeforeAfter from "@/components/home/BeforeAfter";
 import { FadeUp, RevealText } from "@/components/motion/Reveal";
@@ -59,6 +61,7 @@ export default async function CasePage({ params }: Params) {
     <>
       <Nav scrollAway />
       <main>
+        <CaseMotion />
         {/* hero */}
         <section className="relative bg-paper pb-14 pt-[120px] text-ink lg:pb-20 lg:pt-[150px]">
           <div className="container-pdn">
@@ -116,9 +119,9 @@ export default async function CasePage({ params }: Params) {
               <div className="col-span-12 lg:col-span-3">
                 <Label tone="gold">{nBrief} · The brief</Label>
               </div>
-              <FadeUp className="col-span-12 lg:col-span-9">
-                <p className="t-h2 balance">{c.brief}</p>
-              </FadeUp>
+              <div className="col-span-12 lg:col-span-9">
+                <p data-read className="t-h2 balance">{c.brief}</p>
+              </div>
             </div>
           </section>
         )}
@@ -145,9 +148,9 @@ export default async function CasePage({ params }: Params) {
                   <Label tone="ink">{nApproach} · Our approach</Label>
                 </div>
                 {c.approach && (
-                  <FadeUp className="col-span-12 lg:col-span-9">
-                    <p className="t-h2 balance">{c.approach}</p>
-                  </FadeUp>
+                  <div className="col-span-12 lg:col-span-9">
+                    <p data-read className="t-h2 balance">{c.approach}</p>
+                  </div>
                 )}
               </div>
 
@@ -162,7 +165,7 @@ export default async function CasePage({ params }: Params) {
                     </div>
                     <Image src={c.screens.desktop} alt={`The first screen of ${c.client}’s website on a computer`} width={1280} height={800} sizes="(min-width:1024px) 70vw, 100vw" className="block h-auto w-full" />
                   </div>
-                  <div className="absolute bottom-0 right-0 hidden w-[22%] overflow-hidden rounded-[28px] border-[6px] border-[#2a2a2d] bg-black shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] sm:block">
+                  <div data-drift="36" className="absolute bottom-0 right-0 hidden w-[22%] overflow-hidden rounded-[28px] border-[6px] border-[#2a2a2d] bg-black shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] sm:block">
                     <Image src={c.screens.mobile} alt={`The first screen of ${c.client}’s website on a phone`} width={560} height={1212} sizes="22vw" className="block aspect-[9/19] h-auto w-full object-cover object-top" />
                   </div>
                 </FadeUp>
@@ -182,9 +185,11 @@ export default async function CasePage({ params }: Params) {
                 <p className="t-h1 balance col-span-12 lg:col-span-9">Walk through it the way a visitor does.</p>
               </div>
 
-              <ol className="mt-14 lg:mt-20">
+              <JourneyMap stops={c.journey.map((t, n) => ({ id: `stop-${n + 1}`, where: t.where }))} />
+
+              <ol className="mt-6 lg:mt-10">
                 {c.journey.map((t, n) => (
-                  <li key={t.title} className="grid grid-cols-12 items-center gap-x-6 gap-y-8 border-t border-ink/15 py-12 lg:gap-x-12 lg:py-20">
+                  <li key={t.title} id={`stop-${n + 1}`} className="scroll-mt-40 grid grid-cols-12 items-center gap-x-6 gap-y-8 border-t border-ink/15 py-12 lg:gap-x-12 lg:py-20">
                     <FadeUp className={`col-span-12 ${t.shot ? `lg:col-span-5 ${n % 2 ? "lg:order-2" : ""}` : "lg:col-span-9 lg:col-start-4"}`}>
                       <p className="flex items-baseline gap-4">
                         <span className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,2rem+2vw,4rem)] font-semibold leading-none tracking-[-0.05em] text-ink">{String(n + 1).padStart(2, "0")}</span>
@@ -199,11 +204,14 @@ export default async function CasePage({ params }: Params) {
                       <p className="t-body-lg mt-2 max-w-[52ch] text-ink/85 pretty">{t.how}</p>
                     </FadeUp>
                     {t.shot && (
-                      <FadeUp className={`col-span-12 lg:col-span-7 ${n % 2 ? "lg:order-1" : ""}`}>
-                        <div className="overflow-hidden rounded-[16px] bg-ink shadow-[0_30px_60px_-30px_rgba(15,15,16,0.55)]">
-                          <Image src={t.shot} alt={t.alt ?? t.title} width={1280} height={800} sizes="(min-width:1024px) 58vw, 100vw" className="block h-auto w-full" />
+                      <div className={`col-span-12 lg:col-span-7 ${n % 2 ? "lg:order-1" : ""}`}>
+                        <div data-load className="relative overflow-hidden rounded-[16px] bg-ink shadow-[0_30px_60px_-30px_rgba(15,15,16,0.55)]">
+                          <span data-load-bar aria-hidden className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left bg-gold opacity-0" />
+                          <div data-load-img className="overflow-hidden">
+                            <Image src={t.shot} alt={t.alt ?? t.title} width={1280} height={800} sizes="(min-width:1024px) 58vw, 100vw" className="block h-auto w-full" />
+                          </div>
                         </div>
-                      </FadeUp>
+                      </div>
                     )}
                   </li>
                 ))}
@@ -222,7 +230,7 @@ export default async function CasePage({ params }: Params) {
               </div>
               <div className="col-span-12 lg:col-span-9">
                 <p className="t-h1 balance">Their colours, their type, and why.</p>
-                <FadeUp stagger={0.05} className="mt-12 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+                <div data-deal className="mt-12 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-7">
                   {c.design.colors.map((col) => (
                     <div key={col.hex}>
                       <div className="aspect-square rounded-[12px] ring-1 ring-inset ring-paper/15" style={{ background: col.hex }} />
@@ -230,7 +238,7 @@ export default async function CasePage({ params }: Params) {
                       <p className="font-mono text-[12px] text-paper/55">{col.hex}</p>
                     </div>
                   ))}
-                </FadeUp>
+                </div>
                 <dl className="mt-12">
                   {c.design.fonts.map((ft) => (
                     <div key={ft.name} className="grid gap-2 border-t border-paper/15 py-5 sm:grid-cols-[1fr_1.4fr]">
