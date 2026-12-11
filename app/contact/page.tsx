@@ -38,7 +38,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <Link href="/" aria-label="PDN home">
           <LogoHorizontal className="h-8 w-auto lg:h-9" />
         </Link>
-        <Link href="/" className="flex items-center gap-2 text-[14px] font-medium text-grey-300 transition-colors hover:text-paper">
+        <Link href="/" className="-my-3 flex items-center gap-2 py-3 text-[14px] font-medium text-grey-300 transition-colors hover:text-paper">
           <span aria-hidden>←</span> Back to site
         </Link>
       </header>

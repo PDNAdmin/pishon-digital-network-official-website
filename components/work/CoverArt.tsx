@@ -68,7 +68,7 @@ export default function CoverArt({
       >
         {logo.mark ? (
           // any-colour logo turned white
-          <Image src={logo.mark} alt="" width={Math.round(mark * (logo.aspect ?? 1))} height={mark} className="h-auto w-auto object-contain [filter:brightness(0)_invert(1)]" style={{ maxWidth: Math.round(mark * (logo.aspect ?? 1)), maxHeight: mark, width: "100%" }} />
+          <Image src={logo.mark} alt="" width={Math.round(mark * (logo.aspect ?? 1))} height={mark} className="h-auto w-auto object-contain [filter:brightness(0)_invert(1)]" style={{ maxWidth: Math.round(mark * (logo.aspect ?? 1)), maxHeight: mark, width: "100%", height: "auto" }} />
         ) : null}
         {logo.word && (size !== "sm" || !logo.mark) && (
           <span className={`flex flex-col leading-none ${corner ? "items-start" : "items-center"}`}>

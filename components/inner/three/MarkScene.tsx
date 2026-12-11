@@ -25,7 +25,7 @@ export default function MarkScene({ className = "" }: { className?: string }) {
       if (disposed) return;
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LOGO_VIEWBOX[0]} ${LOGO_VIEWBOX[1]}">${LOGO_PATHS.map((d) => `<path fill-rule="evenodd" d="${d}"/>`).join("")}</svg>`;
       const data = new SVGLoader().parse(svg);
-      const shapes = data.paths.flatMap((p) => SVGLoader.createShapes(p));
+      const shapes = data.paths.flatMap((p) => p.toShapes());
       const geo = new THREE.ExtrudeGeometry(shapes, { depth: 6, bevelEnabled: true, bevelThickness: 1.2, bevelSize: 0.7, bevelSegments: 6, curveSegments: 18 });
       geo.center();
       const mark = new THREE.Mesh(geo, m.gold);

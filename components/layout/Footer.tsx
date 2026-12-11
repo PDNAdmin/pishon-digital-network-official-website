@@ -80,7 +80,7 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
             </ul>
             <ul className="mt-6 flex gap-5">
               {site.socials.map((s) => (
-                <li key={s.label}><a href={s.href} className="t-label -my-2.5 inline-block py-2.5 text-paper/90 transition-colors hover:text-gold">{s.label}</a></li>
+                <li key={s.label}><a href={s.href} className="t-label -mx-2 -my-2.5 inline-block px-2 py-2.5 text-paper/90 transition-colors hover:text-gold">{s.label}</a></li>
               ))}
             </ul>
           </div>

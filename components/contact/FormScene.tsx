@@ -117,11 +117,11 @@ export default function FormScene({ className = "" }: { className?: string }) {
       window.addEventListener(TYPING_EVENT, onTyping);
       window.addEventListener(SENT_EVENT, onSent);
 
-      const clock = new THREE.Clock();
+      const clock = new THREE.Timer();
       let raf = 0, running = false, shown = false, phase = 0;
       const frame = () => {
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const t = clock.elapsedTime;
+        const dt = Math.min((clock.update(), clock.getDelta()), 0.05);
+        const t = clock.getElapsed();
         typing = Math.max(0, typing - dt * 0.9);
         phase += dt * (1.6 + typing * 4.5);
         pointer.x += (pointer.tx - pointer.x) * 0.05;
@@ -146,7 +146,7 @@ export default function FormScene({ className = "" }: { className?: string }) {
       const play = () => {
         if (running || reduce || !onScreen || document.hidden) return;
         running = true;
-        clock.getDelta();
+        (clock.update(), clock.getDelta());
         raf = requestAnimationFrame(frame);
       };
       const stop = () => { running = false; cancelAnimationFrame(raf); };

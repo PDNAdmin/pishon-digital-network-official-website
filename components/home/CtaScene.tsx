@@ -196,13 +196,13 @@ export default function CtaScene({ tone = 0, className = "" }: { tone?: number; 
       // ---- loop ----
       const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), pos = new THREE.Vector3(), scl = new THREE.Vector3();
       const tilt = new THREE.Euler(), tiltM = new THREE.Matrix4(), local = new THREE.Vector3(), push = new THREE.Vector3();
-      const target = new THREE.Color(), clock = new THREE.Clock();
+      const target = new THREE.Color(), clock = new THREE.Timer();
       let phi = 0, spinV = 0, assemble = reduce ? 1 : 0;
       let raf = 0, running = false, shown = false;
 
       const frame = () => {
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const t = clock.elapsedTime;
+        const dt = Math.min((clock.update(), clock.getDelta()), 0.05);
+        const t = clock.getElapsed();
 
         // assemble as the section scrolls in
         if (!reduce) {
@@ -286,7 +286,7 @@ export default function CtaScene({ tone = 0, className = "" }: { tone?: number; 
       const play = () => {
         if (running || reduce) return;
         running = true;
-        clock.getDelta();
+        (clock.update(), clock.getDelta());
         raf = requestAnimationFrame(frame);
       };
       const stop = () => { running = false; cancelAnimationFrame(raf); };

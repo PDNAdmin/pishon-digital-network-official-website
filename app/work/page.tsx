@@ -73,7 +73,8 @@ export default function WorkPage() {
         </section>
 
         {/* 01 every project, one solid band each */}
-        <section id="projects" aria-label="Our projects" className="scroll-mt-16">
+        <section id="projects" aria-labelledby="projects-title" className="scroll-mt-16">
+          <h2 id="projects-title" className="sr-only">Our projects</h2>
           <WorkShowcase />
         </section>
 

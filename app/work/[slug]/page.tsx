@@ -29,10 +29,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 /** "01 · Label" with a dot, as on the other inner pages. */
 function Label({ children, tone = "paper" }: { children: React.ReactNode; tone?: "paper" | "ink" | "gold" }) {
   return (
-    <p className={`t-label flex items-center gap-2.5 ${tone === "ink" ? "text-grey-300" : tone === "gold" ? "text-ink" : "text-grey-500"}`}>
+    <h2 className={`t-label flex items-center gap-2.5 ${tone === "ink" ? "text-grey-300" : tone === "gold" ? "text-ink" : "text-grey-500"}`}>
       <span className={`h-2 w-2 rounded-full ${tone === "ink" ? "bg-gold" : "bg-ink"}`} aria-hidden />
       {children}
-    </p>
+    </h2>
   );
 }
 

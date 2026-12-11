@@ -148,9 +148,9 @@ export default function RiverScene({ className = "" }: { className?: string }) {
       });
 
       const tmp = new THREE.Vector3();
-      const clock = new THREE.Clock();
+      const clock = new THREE.Timer();
       const frame = () => {
-        const t = clock.getElapsedTime();
+        const t = (clock.update(), clock.getElapsed());
         uniforms.uTime.value = t;
         pointer.x += (pointer.tx - pointer.x) * 0.05;
         pointer.y += (pointer.ty - pointer.y) * 0.05;

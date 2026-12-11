@@ -137,7 +137,7 @@ export default function Stage3D({
       if (interactive) el.addEventListener("pointerdown", onDown);
 
       // loop
-      const clock = new THREE.Clock();
+      const clock = new THREE.Timer();
       let t = 0, raf = 0, running = false, shown = false;
       function draw(dt: number) {
         t += dt;
@@ -149,13 +149,13 @@ export default function Stage3D({
         }
       }
       const loop = () => {
-        draw(Math.min(clock.getDelta(), 0.05));
+        draw(Math.min((clock.update(), clock.getDelta()), 0.05));
         if (running) raf = requestAnimationFrame(loop);
       };
       const play = () => {
         if (running || reduce) return;
         running = true;
-        clock.getDelta();
+        (clock.update(), clock.getDelta());
         raf = requestAnimationFrame(loop);
       };
       const stop = () => {
