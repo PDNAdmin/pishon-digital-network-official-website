@@ -38,7 +38,6 @@ export const metadata: Metadata = {
   },
   description:
     "We build websites people trust, and AI assistants that reply, book and follow up day and night. So you stop losing customers while you're working.",
-  // TODO [CONFIRM]: final domain (metadataBase above) before launch
   openGraph: {
     siteName: "Pishon Digital Network",
     locale: "en_NG",

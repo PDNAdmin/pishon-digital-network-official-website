@@ -107,7 +107,6 @@ export default function LeadForm({ defaultNeed = "both", formId = "lead" }: { de
         <p className="mt-4 text-grey-700 pretty">
           We&apos;ll reach out on {ch.label} within one working day, usually much sooner.
         </p>
-        {/* TODO: embed Cal.com / Calendly here for "Pick a call time" */}
       </div>
     );
   }
